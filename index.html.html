@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoAlimentação | PUC Minas Coração Eucarístico</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--g:#155b45;--bg:#f2f6f3;--line:#dce5df;--ink:#20312b;--muted:#68776f}
+*{box-sizing:border-box}body{margin:0;font:15px Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--g);color:white;padding:19px max(18px,calc((100% - 1250px)/2));display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{margin:0 0 4px;font-size:22px}header p{margin:0;color:#d8eee4;font-size:13px}
+main{max-width:1250px;margin:20px auto;padding:0 16px}
+.authbar{background:white;border:1px solid var(--line);padding:13px;border-radius:12px;margin-bottom:15px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.authfields{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.authfields input{width:190px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}button{border:0;border-radius:8px;padding:10px 13px;cursor:pointer;font-weight:bold;background:#e4ece7;color:var(--g)}button.active,.primary{background:var(--g);color:white}.danger{background:#fae6e6;color:#9b3030}button:disabled{opacity:.5;cursor:not-allowed}
+.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:15px}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+#map{height:550px;border-radius:9px}.sub,small{color:var(--muted)}.sub{font-size:13px}
+label{display:block;font-weight:bold;font-size:13px;margin:10px 0 5px}input,select,textarea{padding:10px;border:1px solid #cbd8d0;border-radius:7px;font:inherit;max-width:100%}form input,form select,form textarea{width:100%}textarea{min-height:65px}
+.two,.charts,.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stats{grid-template-columns:repeat(4,1fr);margin:12px 0}.stat strong{display:block;font-size:26px;color:var(--g)}.stat span{font-size:12px;color:var(--muted)}
+.coords,.note{background:#f1f6f2;padding:9px;border-radius:7px;font-size:12px;margin-top:9px}.note{background:#fff6e7;color:#72551e}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}
+.status{border-radius:20px;padding:4px 8px;font-size:11px}.pending{background:#fff0d2}.approved{background:#def1e5}.rejected{background:#fae5e5}
+.preview{display:flex;gap:8px;flex-wrap:wrap}.preview img,.preview video{width:85px;height:65px;object-fit:cover;border-radius:6px}
+.media-gallery{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.media-gallery a{display:inline-block}.media-gallery img{width:120px;height:90px;object-fit:cover;border-radius:7px;border:1px solid var(--line)}.media-gallery video{width:180px;max-width:100%;height:120px;border-radius:7px;background:#111}.record-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.record-item{border:1px solid var(--line);border-radius:9px;padding:12px;background:#fbfdfb}.record-item h3{margin:0 0 6px}.record-item p{margin:5px 0;font-size:13px}.media-error{color:#9b3030;font-size:12px}
+.charts .card{height:300px}.charts canvas{max-height:240px}.hidden{display:none!important}.msg{font-size:12px;color:var(--muted);margin-top:7px;min-height:16px}.userpill{font-size:12px;background:#e9f2ed;border-radius:20px;padding:7px 10px}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}#map{height:420px}.stats{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}.authfields{width:100%}.authfields input{flex:1;min-width:120px}}
+</style>
+</head>
+<body>
+<header><div><h1>GeoAlimentação | PUC Minas</h1><p>Mapa colaborativo dos espaços de alimentação — Coração Eucarístico</p></div><span id="connection" class="userpill">Conectando…</span></header>
+<main>
+<section class="authbar">
+ <div><b>Acesso à plataforma</b><div class="sub">Entre ou crie sua conta para contribuir. O perfil é atribuído pelo administrador.</div></div>
+ <div id="authForms" class="authfields">
+  <input id="email" type="email" placeholder="E-mail" autocomplete="username">
+  <input id="password" type="password" placeholder="Senha" autocomplete="current-password">
+  <button id="login" class="primary">Entrar</button><button id="signup">Criar conta</button>
+ </div>
+ <div id="signedIn" class="hidden"><span id="who" class="userpill"></span> <button id="logout">Sair</button></div>
+ <div id="authMsg" class="msg"></div>
+</section>
+<nav><button class="active" data-tab="contrib">1. WebMapa / Contribuidor</button><button data-tab="moder">2. Moderação</button><button data-tab="analise">3. Análise</button></nav>
+
+<section id="contrib" class="panel active"><div class="grid">
+<div class="card"><h2>Mapa de alimentação</h2><p class="sub">Clique no mapa para selecionar a localização. Os registros aprovados são compartilhados entre os usuários.</p><div id="map"></div><p class="note">O centro inicial é aproximado. Confira os limites, edificações e locais em campo antes de utilizar os dados como informação oficial.</p><h3>Registros de alimentação</h3><p class="sub">Registros aprovados e, quando conectado, suas próprias contribuições pendentes ou rejeitadas.</p><div id="contributionList" class="record-list"><p class="sub">Carregando registros...</p></div> </div>
+<div class="card"><h2>Registrar contribuição</h2><p class="sub">Faça login e selecione um ponto no mapa antes de enviar.</p>
+<form id="form">
+<label>Nome do local *</label><input id="name" required maxlength="120" placeholder="Nome do estabelecimento ou ponto">
+<div class="two"><div><label>Categoria *</label><select id="category" required><option value="">Selecione</option><option>Restaurante</option><option>Restaurante universitário</option><option>Cantina / lanchonete</option><option>Cafeteria</option><option>Food truck / trailer</option><option>Máquina de venda</option><option>Área de alimentação</option><option>Outro</option></select></div><div><label>Faixa de preço</label><select id="price"><option>Não informado</option><option>Econômico</option><option>Intermediário</option><option>Elevado</option></select></div></div>
+<label>Tipo de alimentação</label><input id="food" placeholder="Refeições, lanches, vegetariano...">
+<div class="two"><div><label>Avaliação (opcional)</label><select id="rating"><option value="">Não avaliado</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div><div><label>Acessibilidade</label><select id="access"><option>Não informado</option><option>Sim</option><option>Parcial</option><option>Não</option></select></div></div>
+<label>Horário de funcionamento</label><input id="hours">
+<label>Descrição / observações</label><textarea id="desc"></textarea>
+<label>Fotos e vídeos (máximo 5 arquivos, 20 MB cada)</label><input id="media" type="file" accept="image/*,video/*" multiple>
+<div id="preview" class="preview"></div><div id="coords" class="coords">Nenhum ponto selecionado. Clique no mapa.</div>
+<div class="actions"><button class="primary" id="send" type="submit">Enviar para moderação</button><button type="reset" id="clear">Limpar</button></div></form>
+<p class="note">As mídias serão enviadas ao Supabase Storage. Não envie imagens de pessoas sem autorização nem informações pessoais sensíveis.</p></div></div></section>
+
+<section id="moder" class="panel"><div class="card"><h2>Painel do moderador</h2><p class="sub">Área restrita a usuários com perfil moderador ou administrador.</p>
+<div class="stats"><div class="card stat"><strong id="total">0</strong><span>Recebidas</span></div><div class="card stat"><strong id="pend">0</strong><span>Pendentes</span></div><div class="card stat"><strong id="ok">0</strong><span>Aprovadas</span></div><div class="card stat"><strong id="no">0</strong><span>Rejeitadas</span></div></div>
+<div class="tablewrap"><table><thead><tr><th>Contribuição completa e anexos</th><th>Coordenadas</th><th>Status</th><th>Ações</th></tr></thead><tbody id="rows"></tbody></table></div><p id="moderMsg" class="msg"></p></div></section>
+
+<section id="analise" class="panel"><div class="card"><h2>Dashboard analítico</h2><p class="sub">Indicadores baseados nos registros aprovados e compartilhados.</p>
+<div class="stats"><div class="card stat"><strong id="approvedN">0</strong><span>Pontos aprovados</span></div><div class="card stat"><strong id="catsN">0</strong><span>Categorias</span></div><div class="card stat"><strong id="avg">—</strong><span>Avaliação média</span></div><div class="card stat"><strong id="accessN">0</strong><span>Acessibilidade: sim</span></div></div>
+<div class="charts"><div class="card"><h3>Por categoria</h3><canvas id="catChart"></canvas></div><div class="card"><h3>Faixa de preço</h3><canvas id="priceChart"></canvas></div><div class="card"><h3>Avaliações</h3><canvas id="ratingChart"></canvas></div><div class="card"><h3>Status das contribuições</h3><canvas id="statusChart"></canvas></div></div>
+<div class="actions"><button id="csv">Exportar aprovados CSV</button><button id="json">Exportar registros visíveis JSON</button></div></div></section>
+</main><footer>GeoAlimentação PUC Minas · Aplicação demonstrativa · Dados sujeitos à validação de campo.</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+/* CONFIGURAÇÃO: substitua pelos dados do seu projeto Supabase (Project Settings > API). */
+const SUPABASE_URL = "https://mlbqynozbwdggefeytuz.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_oJ5omEezaFYVSvaYVp9NOw_AZEAsgLg";
+const STORAGE_BUCKET = "geoalimentacao-midias";
+
+(() => {
+ const $=id=>document.getElementById(id),center=[-19.9247,-43.9925];
+ let db=null,user=null,profile=null,selected=null,map,markers=[],charts={},records=[];
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const configured=SUPABASE_URL.startsWith('https://')&&!SUPABASE_URL.includes('COLE_AQUI')&&!SUPABASE_ANON_KEY.includes('COLE_AQUI');
+ function msg(id,t){$(id).textContent=t||''}
+ function isModerator(){
+  return !!profile && ['moderator','admin'].includes(
+    String(profile.role || '').toLowerCase().trim()
+  );
+ }
+ function isAnalyst(){
+  return !!profile && ['analyst','moderator','admin'].includes(
+    String(profile.role || '').toLowerCase().trim()
+  );
+ }
+ function setAuthUI(){
+  $('authForms').classList.toggle('hidden',!!user);$('signedIn').classList.toggle('hidden',!user);
+  $('who').textContent=user?`${user.email} · ${profile?.role||'contributor'}`:'';
+  $('connection').textContent=db?'Supabase conectado':'Configuração pendente';
+  document.querySelector('[data-tab="moder"]').classList.toggle('hidden',!isModerator());
+  document.querySelector('[data-tab="analise"]').classList.toggle('hidden',!isAnalyst());
+  $('send').disabled=!user;
+ }
+ async function loadProfile(){
+  if(!user){
+   profile=null;
+   setAuthUI();
+   return;
+  }
+
+  const {data,error}=await db
+   .from('profiles')
+   .select('id,display_name,role')
+   .eq('id',user.id)
+   .maybeSingle();
+
+  if(error){
+   console.error('Erro ao carregar perfil:',error);
+   msg('authMsg','Não foi possível carregar o perfil: '+error.message);
+   profile=null;
+  } else {
+   profile=data ? {...data,role:String(data.role||'contributor').toLowerCase().trim()} : {role:'contributor'};
+  }
+
+  setAuthUI();
+ }
+ async function refresh(){
+  if(!db)return;
+  const {data,error}=await db.from('contributions')
+   .select('id,name,category,price_range,food_type,rating,accessibility,hours,description,lat,lng,status,created_at,user_id')
+   .order('created_at',{ascending:false});
+  if(error){console.error('Erro ao carregar contribuições:',error);msg('authMsg','Erro ao carregar contribuições: '+error.message);return}
+  records=data||[];
+  await loadContributionMedia();
+  drawMarkers();renderContributionList();renderModeration();analytics();
+ }
+
+ async function loadContributionMedia(){
+  records.forEach(r=>r.media=[]);
+  if(!records.length)return;
+  const ids=records.map(r=>r.id);
+  const {data,error}=await db.from('contribution_media')
+   .select('id,contribution_id,storage_path,media_type,original_name')
+   .in('contribution_id',ids);
+  if(error){
+   console.error('Erro ao consultar anexos:',error);
+   msg('authMsg','Registros carregados, mas não foi possível consultar os anexos: '+error.message+' (verifique as políticas RLS de contribution_media).');
+   records.forEach(r=>r.mediaError=true);
+   return;
+  }
+  const byId=new Map(records.map(r=>[String(r.id),r]));
+  for(const item of (data||[])){
+   const parent=byId.get(String(item.contribution_id));
+   if(!parent)continue;
+   const {data:linkData,error:linkError}=await db.storage.from(STORAGE_BUCKET).createSignedUrl(item.storage_path,3600);
+   if(linkError){
+    console.error('Erro ao gerar URL de mídia:',item.storage_path,linkError);
+    parent.mediaError=true;
+    continue;
+   }
+   parent.media.push({...item,url:linkData?.signedUrl||null});
+  }
+ }
+
+ function mediaMarkup(items){
+  if(!items?.length)return '';
+  return `<div class="media-gallery">${items.filter(m=>m.url).map(m=>{
+   const url=esc(m.url),name=esc(m.original_name||'Arquivo anexado');
+   return m.media_type==='video'
+    ? `<video controls preload="metadata" src="${url}" aria-label="${name}"></video>`
+    : `<a href="${url}" target="_blank" rel="noopener"><img src="${url}" alt="${name}" loading="lazy"></a>`;
+  }).join('')}</div>`;
+ }
+ function detailsMarkup(p){
+  return `<p><b>Categoria:</b> ${esc(p.category||'Não informada')} · <b>Preço:</b> ${esc(p.price_range||'Não informado')}</p>`+
+   `<p><b>Alimentação:</b> ${esc(p.food_type||'Não informado')} · <b>Avaliação:</b> ${p.rating?esc(p.rating)+'/5':'Não avaliado'}</p>`+
+   `<p><b>Acessibilidade:</b> ${esc(p.accessibility||'Não informado')} · <b>Horário:</b> ${esc(p.hours||'Não informado')}</p>`+
+   `<p><b>Descrição:</b> ${esc(p.description||'Sem descrição')}</p>`;
+ }
+ function visibleRecords(){return records.filter(p=>p.status==='approved'||(user&&p.user_id===user.id)||isModerator())}
+ function renderContributionList(){
+  const list=$('contributionList');if(!list)return;
+  const items=visibleRecords();
+  list.innerHTML=items.map(p=>`<article class="record-item"><h3>${esc(p.name)}</h3><span class="status ${esc(p.status)}">${p.status==='approved'?'Aprovado':p.status==='rejected'?'Rejeitado':'Pendente'}</span>${detailsMarkup(p)}${mediaMarkup(p.media)}${p.mediaError?'<p class="media-error">Não foi possível carregar um ou mais anexos.</p>':''}</article>`).join('')||'<p class="sub">Ainda não há registros disponíveis para exibição.</p>';
+ }
+ function icon(status){let color=status==='approved'?'#18734e':status==='rejected'?'#b94343':'#d18a20';return L.divIcon({html:`<div style="width:17px;height:17px;border:3px solid white;border-radius:50%;background:${color};box-shadow:0 1px 5px #555"></div>`,iconSize:[17,17],iconAnchor:[8,8]})}
+ function drawMarkers(){
+  markers.forEach(m=>map.removeLayer(m));markers=[];
+  visibleRecords().forEach(p=>{
+   if(!Number.isFinite(Number(p.lat))||!Number.isFinite(Number(p.lng)))return;
+   let m=L.marker([Number(p.lat),Number(p.lng)],{icon:icon(p.status)}).addTo(map);
+   m.bindPopup(`<b>${esc(p.name)}</b><br><span class="status ${esc(p.status)}">${p.status==='approved'?'Aprovado':p.status==='rejected'?'Rejeitado':'Pendente'}</span>${detailsMarkup(p)}${mediaMarkup(p.media)}`);
+   markers.push(m);
+  });
+ }
+ async function init(){
+  map=L.map('map').setView(center,17);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:20,attribution:'© OpenStreetMap'}).addTo(map);
+  L.circle(center,{radius:350,color:'#21775a',fillOpacity:.04,dashArray:'5 5'}).addTo(map).bindTooltip('Referência aproximada do campus');
+  map.on('click',e=>{selected={lat:+e.latlng.lat.toFixed(7),lng:+e.latlng.lng.toFixed(7)};$('coords').textContent=`Localização selecionada: ${selected.lat}, ${selected.lng}`});
+  document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(b.classList.contains('hidden'))return;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));if(b.dataset.tab==='contrib')setTimeout(()=>map.invalidateSize(),80);if(b.dataset.tab==='analise')analytics()});
+  $('media').onchange=e=>{$('preview').innerHTML='';[...e.target.files].slice(0,5).forEach(f=>{let el=document.createElement(f.type.startsWith('video/')?'video':'img');el.src=URL.createObjectURL(f);if(el.tagName==='VIDEO')el.controls=true;$('preview').append(el)})};
+  $('form').onsubmit=submitContribution;$('clear').onclick=()=>{selected=null;$('coords').textContent='Nenhum ponto selecionado. Clique no mapa.';$('preview').innerHTML=''};
+  $('login').onclick=login;$('signup').onclick=signup;$('logout').onclick=logout;
+  $('rows').onclick=moderateAction;$('csv').onclick=exportCSV;$('json').onclick=exportJSON;
+  if(!configured){msg('authMsg','Configure SUPABASE_URL e SUPABASE_ANON_KEY no início do código para ativar a conexão.');setAuthUI();return}
+  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  const {data:{session}}=await db.auth.getSession();user=session?.user||null;await loadProfile();await refresh();
+  db.auth.onAuthStateChange(async(_event,session)=>{user=session?.user||null;await loadProfile();await refresh()});
+  db.channel('contributions-live').on('postgres_changes',{event:'*',schema:'public',table:'contributions'},()=>refresh()).subscribe();
+ }
+ async function login(){if(!db)return;msg('authMsg','Entrando…');const {error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});msg('authMsg',error?error.message:'Login realizado.')}
+ async function signup(){if(!db)return;msg('authMsg','Criando conta…');const {data,error}=await db.auth.signUp({email:$('email').value,password:$('password').value});msg('authMsg',error?error.message:(data.session?'Conta criada e conectada.':'Conta criada. Verifique seu e-mail para confirmar o cadastro.'))}
+ async function logout(){if(db)await db.auth.signOut()}
+ async function submitContribution(e){
+  e.preventDefault();if(!user){alert('Entre na plataforma para enviar contribuições.');return}if(!selected){alert('Clique no mapa para escolher a localização.');return}
+  const payload={user_id:user.id,name:$('name').value.trim(),category:$('category').value,price_range:$('price').value,food_type:$('food').value.trim(),rating:$('rating').value?Number($('rating').value):null,accessibility:$('access').value,hours:$('hours').value.trim(),description:$('desc').value.trim(),lat:selected.lat,lng:selected.lng,status:'pending'};
+  $('send').disabled=true;
+  const {data,error}=await db.from('contributions').insert(payload).select().single();
+  if(error){alert('Não foi possível salvar: '+error.message);$('send').disabled=false;return}
+  const files=[...$('media').files].slice(0,5);let mediaIssues=[];
+  for(const file of files){
+   if(file.size>20*1024*1024){mediaIssues.push(`${file.name}: arquivo acima de 20 MB`);continue}
+   const clean=file.name.replace(/[^a-zA-Z0-9._-]/g,'_'),path=`${user.id}/${data.id}/${Date.now()}_${clean}`;
+   const up=await db.storage.from(STORAGE_BUCKET).upload(path,file,{upsert:false,contentType:file.type});
+   if(up.error){console.error('Falha no upload:',up.error);mediaIssues.push(`${file.name}: ${up.error.message}`);continue}
+   const {error:metaError}=await db.from('contribution_media').insert({contribution_id:data.id,storage_path:path,media_type:file.type.startsWith('video/')?'video':'image',original_name:file.name});
+   if(metaError){console.error('Falha ao registrar metadados da mídia:',metaError);mediaIssues.push(`${file.name}: arquivo enviado, mas metadados não foram salvos (${metaError.message})`)}
+  }
+  e.target.reset();$('preview').innerHTML='';selected=null;$('coords').textContent='Nenhum ponto selecionado. Clique no mapa.';$('send').disabled=false;
+  await refresh();
+  if(mediaIssues.length)alert('A contribuição foi salva, mas houve problema com um ou mais anexos:\n\n'+mediaIssues.join('\n')+'\n\nVerifique as permissões de Storage e da tabela contribution_media no Supabase.');
+  else alert('Contribuição enviada com sucesso. Os anexos foram registrados. Ela ficará pendente até a aprovação do moderador.');
+ }
+ function renderModeration(){
+  const counts={pending:0,approved:0,rejected:0};records.forEach(r=>counts[r.status]=(counts[r.status]||0)+1);
+  $('total').textContent=records.length;$('pend').textContent=counts.pending;$('ok').textContent=counts.approved;$('no').textContent=counts.rejected;
+  if(!isModerator()){$('rows').innerHTML='<tr><td colspan="4">Acesso restrito a moderadores.</td></tr>';return}
+  $('rows').innerHTML=records.map(p=>`<tr><td><b>${esc(p.name)}</b><br><small>${new Date(p.created_at).toLocaleString('pt-BR')}</small>${detailsMarkup(p)}${mediaMarkup(p.media)}${p.mediaError?'<p class="media-error">Falha ao carregar anexos; verifique permissões de leitura.</p>':''}</td><td>${esc(p.lat)}, ${esc(p.lng)}</td><td><span class="status ${esc(p.status)}">${p.status==='approved'?'Aprovado':p.status==='rejected'?'Rejeitado':'Pendente'}</span></td><td>${p.status==='pending'?`<button class="primary" data-id="${p.id}" data-status="approved">Aprovar</button> <button class="danger" data-id="${p.id}" data-status="rejected">Rejeitar</button>`:'—'}</td></tr>`).join('')||'<tr><td colspan="4">Nenhuma contribuição.</td></tr>';
+ }
+ async function moderateAction(e){
+  const b=e.target.closest('button[data-id]');
+  if(!b)return;
+
+  if(!user || !isModerator()){
+   msg('moderMsg','Acesso não autorizado. Entre com uma conta moderadora.');
+   return;
+  }
+
+  const contributionId=b.dataset.id;
+  const newStatus=b.dataset.status;
+
+  if(!contributionId || !['approved','rejected'].includes(newStatus)){
+   msg('moderMsg','Dados da ação inválidos. Atualize a página e tente novamente.');
+   return;
+  }
+
+  const actionLabel=newStatus==='approved'?'aprovar':'rejeitar';
+  if(!window.confirm(`Deseja realmente ${actionLabel} esta contribuição?`))return;
+
+  const originalText=b.textContent;
+  b.disabled=true;
+  b.textContent='Processando...';
+  msg('moderMsg','Enviando decisão ao Supabase...');
+
+  try{
+   const {data,error}=await db
+    .from('contributions')
+    .update({
+     status:newStatus,
+     moderated_by:user.id,
+     moderated_at:new Date().toISOString()
+    })
+    .eq('id',contributionId)
+    .eq('status','pending')
+    .select('id,status')
+    .maybeSingle();
+
+   if(error){
+    console.error('Falha na atualização da contribuição:',error);
+    msg('moderMsg','Falha ao atualizar: '+error.message);
+    window.alert('Não foi possível '+actionLabel+' a contribuição.\\n\\n'+error.message+'\\n\\nVerifique as políticas RLS e as permissões UPDATE no Supabase.');
+    return;
+   }
+
+   if(!data){
+    msg('moderMsg','Nenhum registro foi atualizado. Ele pode não estar pendente ou a política RLS não permitiu a operação.');
+    window.alert('Nenhuma contribuição foi atualizada. Verifique se o registro ainda está pendente e se o SQL de permissões foi executado no Supabase.');
+    await refresh();
+    return;
+   }
+
+   msg('moderMsg',newStatus==='approved'
+    ?'Contribuição aprovada com sucesso!'
+    :'Contribuição rejeitada com sucesso!');
+
+   await refresh();
+
+  }catch(err){
+   console.error('Erro inesperado na moderação:',err);
+   msg('moderMsg','Erro inesperado: '+(err.message||String(err)));
+   window.alert('Erro inesperado: '+(err.message||String(err)));
+  }finally{
+   b.disabled=false;
+   b.textContent=originalText;
+  }
+ }
+ function chart(id,type,labels,data){if(charts[id])charts[id].destroy();charts[id]=new Chart($(id),{type,data:{labels,datasets:[{data,backgroundColor:['#155b45','#e69b36','#5d8db8','#9b83b8','#d47765','#82a69a','#b9c66b']}]},options:{responsive:true,maintainAspectRatio:false}})}
+ function analytics(){
+  if(!isAnalyst()){['approvedN','catsN','avg','accessN'].forEach(id=>$(id).textContent='—');return}
+  const a=records.filter(p=>p.status==='approved'),ratings=a.filter(p=>p.rating).map(p=>Number(p.rating)),count=k=>{let o={};a.forEach(p=>{let v=p[k]||'Não informado';o[v]=(o[v]||0)+1});return o},st=['pending','approved','rejected'].map(s=>records.filter(p=>p.status===s).length);
+  $('approvedN').textContent=a.length;$('catsN').textContent=new Set(a.map(p=>p.category)).size;$('avg').textContent=ratings.length?(ratings.reduce((x,y)=>x+y,0)/ratings.length).toFixed(1)+'/5':'—';$('accessN').textContent=a.filter(p=>p.accessibility==='Sim').length;
+  let c=count('category'),pr=count('price_range'),r={1:0,2:0,3:0,4:0,5:0};ratings.forEach(v=>r[v]++);
+  chart('catChart','bar',Object.keys(c),Object.values(c));chart('priceChart','doughnut',Object.keys(pr),Object.values(pr));chart('ratingChart','bar',Object.keys(r),Object.values(r));chart('statusChart','doughnut',['Pendentes','Aprovados','Rejeitados'],st);
+ }
+ function download(name,content,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+ function exportCSV(){if(!isAnalyst())return;let a=records.filter(p=>p.status==='approved'),cols=['name','category','price_range','food_type','rating','accessibility','hours','lat','lng','description'];download('pucminas_alimentacao_aprovados.csv','\\ufeff'+[cols.join(';'),...a.map(p=>cols.map(k=>'"'+String(p[k]??'').replace(/"/g,'""')+'"').join(';'))].join('\\n'),'text/csv;charset=utf-8')}
+ function exportJSON(){if(!isAnalyst())return;download('geoalimentacao_registros.json',JSON.stringify(records,null,2),'application/json')}
+ init();
+})();
+</script>
+</body></html>
