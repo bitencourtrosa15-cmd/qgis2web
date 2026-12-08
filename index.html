@@ -74,7 +74,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 /* CONFIGURAÇÃO: substitua pelos dados do seu projeto Supabase (Project Settings > API). */
 const SUPABASE_URL = "https://mlbqynozbwdggefeytuz.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_oJ5omEezaFYVSvaYVp9NOw_AZEAsgLg";
-const STORAGE_BUCKET = "geoalimentacao-midias";
+const STORAGE_BUCKET = "geoalimentacao-midias"; // Bucket público no Supabase Storage
 
 (() => {
  const $=id=>document.getElementById(id),center=[-19.9247,-43.9925];
@@ -151,13 +151,18 @@ const STORAGE_BUCKET = "geoalimentacao-midias";
   for(const item of (data||[])){
    const parent=byId.get(String(item.contribution_id));
    if(!parent)continue;
-   const {data:linkData,error:linkError}=await db.storage.from(STORAGE_BUCKET).createSignedUrl(item.storage_path,3600);
-   if(linkError){
-    console.error('Erro ao gerar URL de mídia:',item.storage_path,linkError);
+   // O bucket geoalimentacao-midias é público: gerar URL direta do arquivo.
+   const {data:linkData}=db.storage
+    .from(STORAGE_BUCKET)
+    .getPublicUrl(item.storage_path);
+
+   const publicUrl=linkData?.publicUrl||null;
+   if(!publicUrl){
+    console.error('Não foi possível gerar a URL pública da mídia:',item.storage_path);
     parent.mediaError=true;
     continue;
    }
-   parent.media.push({...item,url:linkData?.signedUrl||null});
+   parent.media.push({...item,url:publicUrl});
   }
  }
 
