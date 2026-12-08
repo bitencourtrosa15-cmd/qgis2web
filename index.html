@@ -23,7 +23,7 @@ label{display:block;font-weight:bold;font-size:13px;margin:10px 0 5px}input,sele
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}
 .status{border-radius:20px;padding:4px 8px;font-size:11px}.pending{background:#fff0d2}.approved{background:#def1e5}.rejected{background:#fae5e5}
 .preview{display:flex;gap:8px;flex-wrap:wrap}.preview img,.preview video{width:85px;height:65px;object-fit:cover;border-radius:6px}
-.media-gallery{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.media-gallery a{display:inline-block}.media-gallery img{width:120px;height:90px;object-fit:cover;border-radius:7px;border:1px solid var(--line)}.media-gallery video{width:180px;max-width:100%;height:120px;border-radius:7px;background:#111}.record-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.record-item{border:1px solid var(--line);border-radius:9px;padding:12px;background:#fbfdfb}.record-item h3{margin:0 0 6px}.record-item p{margin:5px 0;font-size:13px}.media-error{color:#9b3030;font-size:12px}
+.media-gallery{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.media-gallery a{display:inline-block}.media-gallery img{width:120px;height:90px;object-fit:cover;border-radius:7px;border:1px solid var(--line)}.media-gallery video{width:180px;max-width:100%;height:120px;border-radius:7px;background:#111}.record-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.record-item{border:1px solid var(--line);border-radius:9px;padding:12px;background:#fbfdfb}.record-item h3{margin:0 0 6px}.record-item p{margin:5px 0;font-size:13px}.media-error{color:#9b3030;font-size:12px}.modal{position:fixed;inset:0;background:#0009;z-index:2000;display:flex;align-items:center;justify-content:center;padding:18px}.modal-card{background:#fff;width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:12px;padding:20px}.existing-media{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--line);border-radius:8px;margin:7px 0}.existing-media img{width:65px;height:50px;object-fit:cover}.existing-media video{width:90px;height:55px}.existing-media label{margin:0;font-weight:normal}
 .charts .card{height:300px}.charts canvas{max-height:240px}.hidden{display:none!important}.msg{font-size:12px;color:var(--muted);margin-top:7px;min-height:16px}.userpill{font-size:12px;background:#e9f2ed;border-radius:20px;padding:7px 10px}
 footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 @media(max-width:850px){.grid{grid-template-columns:1fr}#map{height:420px}.stats{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}.authfields{width:100%}.authfields input{flex:1;min-width:120px}}
@@ -67,6 +67,14 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="stats"><div class="card stat"><strong id="approvedN">0</strong><span>Pontos aprovados</span></div><div class="card stat"><strong id="catsN">0</strong><span>Categorias</span></div><div class="card stat"><strong id="avg">—</strong><span>Avaliação média</span></div><div class="card stat"><strong id="accessN">0</strong><span>Acessibilidade: sim</span></div></div>
 <div class="charts"><div class="card"><h3>Por categoria</h3><canvas id="catChart"></canvas></div><div class="card"><h3>Faixa de preço</h3><canvas id="priceChart"></canvas></div><div class="card"><h3>Avaliações</h3><canvas id="ratingChart"></canvas></div><div class="card"><h3>Status das contribuições</h3><canvas id="statusChart"></canvas></div></div>
 <div class="actions"><button id="csv">Exportar aprovados CSV</button><button id="json">Exportar registros visíveis JSON</button></div></div></section>
+<div id="editModal" class="modal hidden" role="dialog" aria-modal="true"><div class="modal-card"><h2>Editar contribuição</h2><form id="editForm"><input type="hidden" id="editId">
+<label>Nome do local *</label><input id="editName" required maxlength="120">
+<div class="two"><div><label>Categoria *</label><select id="editCategory" required><option>Restaurante</option><option>Restaurante universitário</option><option>Cantina / lanchonete</option><option>Cafeteria</option><option>Food truck / trailer</option><option>Máquina de venda</option><option>Área de alimentação</option><option>Outro</option></select></div><div><label>Faixa de preço</label><select id="editPrice"><option>Não informado</option><option>Econômico</option><option>Intermediário</option><option>Elevado</option></select></div></div>
+<label>Tipo de alimentação</label><input id="editFood"><div class="two"><div><label>Avaliação</label><select id="editRating"><option value="">Não avaliado</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div><div><label>Acessibilidade</label><select id="editAccess"><option>Não informado</option><option>Sim</option><option>Parcial</option><option>Não</option></select></div></div>
+<label>Horário</label><input id="editHours"><label>Descrição</label><textarea id="editDesc"></textarea>
+<div class="two"><div><label>Latitude</label><input id="editLat" type="number" step="any" required></div><div><label>Longitude</label><input id="editLng" type="number" step="any" required></div></div>
+<label>Mídias existentes</label><div id="editExistingMedia"></div><p class="sub">Marque os arquivos que deseja excluir.</p><label>Adicionar fotos/vídeos (máximo total de 5; 20 MB cada)</label><input id="editFiles" type="file" accept="image/*,video/*" multiple>
+<p id="editMsg" class="msg"></p><div class="actions"><button class="primary" id="editSave" type="submit">Salvar alterações</button><button type="button" id="editCancel">Cancelar</button></div></form></div></div>
 </main><footer>GeoAlimentação PUC Minas · Aplicação demonstrativa · Dados sujeitos à validação de campo.</footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -207,7 +215,7 @@ const STORAGE_BUCKET = "geoalimentacao-midias";
   $('media').onchange=e=>{$('preview').innerHTML='';[...e.target.files].slice(0,5).forEach(f=>{let el=document.createElement(f.type.startsWith('video/')?'video':'img');el.src=URL.createObjectURL(f);if(el.tagName==='VIDEO')el.controls=true;$('preview').append(el)})};
   $('form').onsubmit=submitContribution;$('clear').onclick=()=>{selected=null;$('coords').textContent='Nenhum ponto selecionado. Clique no mapa.';$('preview').innerHTML=''};
   $('login').onclick=login;$('signup').onclick=signup;$('logout').onclick=logout;
-  $('rows').onclick=moderateAction;$('csv').onclick=exportCSV;$('json').onclick=exportJSON;
+  $('rows').onclick=moderateAction;$('editForm').onsubmit=saveContributionEdit;$('editCancel').onclick=closeEditModal;$('csv').onclick=exportCSV;$('json').onclick=exportJSON;
   if(!configured){msg('authMsg','Configure SUPABASE_URL e SUPABASE_ANON_KEY no início do código para ativar a conexão.');setAuthUI();return}
   db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
   const {data:{session}}=await db.auth.getSession();user=session?.user||null;await loadProfile();await refresh();
@@ -238,79 +246,52 @@ const STORAGE_BUCKET = "geoalimentacao-midias";
   else alert('Contribuição enviada com sucesso. Os anexos foram registrados. Ela ficará pendente até a aprovação do moderador.');
  }
  function renderModeration(){
-  const counts={pending:0,approved:0,rejected:0};records.forEach(r=>counts[r.status]=(counts[r.status]||0)+1);
-  $('total').textContent=records.length;$('pend').textContent=counts.pending;$('ok').textContent=counts.approved;$('no').textContent=counts.rejected;
-  if(!isModerator()){$('rows').innerHTML='<tr><td colspan="4">Acesso restrito a moderadores.</td></tr>';return}
-  $('rows').innerHTML=records.map(p=>`<tr><td><b>${esc(p.name)}</b><br><small>${new Date(p.created_at).toLocaleString('pt-BR')}</small>${detailsMarkup(p)}${mediaMarkup(p.media)}${p.mediaError?'<p class="media-error">Falha ao carregar anexos; verifique permissões de leitura.</p>':''}</td><td>${esc(p.lat)}, ${esc(p.lng)}</td><td><span class="status ${esc(p.status)}">${p.status==='approved'?'Aprovado':p.status==='rejected'?'Rejeitado':'Pendente'}</span></td><td>${p.status==='pending'?`<button class="primary" data-id="${p.id}" data-status="approved">Aprovar</button> <button class="danger" data-id="${p.id}" data-status="rejected">Rejeitar</button>`:'—'}</td></tr>`).join('')||'<tr><td colspan="4">Nenhuma contribuição.</td></tr>';
- }
- async function moderateAction(e){
-  const b=e.target.closest('button[data-id]');
-  if(!b)return;
-
-  if(!user || !isModerator()){
-   msg('moderMsg','Acesso não autorizado. Entre com uma conta moderadora.');
-   return;
-  }
-
-  const contributionId=b.dataset.id;
-  const newStatus=b.dataset.status;
-
-  if(!contributionId || !['approved','rejected'].includes(newStatus)){
-   msg('moderMsg','Dados da ação inválidos. Atualize a página e tente novamente.');
-   return;
-  }
-
-  const actionLabel=newStatus==='approved'?'aprovar':'rejeitar';
-  if(!window.confirm(`Deseja realmente ${actionLabel} esta contribuição?`))return;
-
-  const originalText=b.textContent;
-  b.disabled=true;
-  b.textContent='Processando...';
-  msg('moderMsg','Enviando decisão ao Supabase...');
-
-  try{
-   const {data,error}=await db
-    .from('contributions')
-    .update({
-     status:newStatus,
-     moderated_by:user.id,
-     moderated_at:new Date().toISOString()
-    })
-    .eq('id',contributionId)
-    .eq('status','pending')
-    .select('id,status')
-    .maybeSingle();
-
-   if(error){
-    console.error('Falha na atualização da contribuição:',error);
-    msg('moderMsg','Falha ao atualizar: '+error.message);
-    window.alert('Não foi possível '+actionLabel+' a contribuição.\\n\\n'+error.message+'\\n\\nVerifique as políticas RLS e as permissões UPDATE no Supabase.');
-    return;
-   }
-
-   if(!data){
-    msg('moderMsg','Nenhum registro foi atualizado. Ele pode não estar pendente ou a política RLS não permitiu a operação.');
-    window.alert('Nenhuma contribuição foi atualizada. Verifique se o registro ainda está pendente e se o SQL de permissões foi executado no Supabase.');
-    await refresh();
-    return;
-   }
-
-   msg('moderMsg',newStatus==='approved'
-    ?'Contribuição aprovada com sucesso!'
-    :'Contribuição rejeitada com sucesso!');
-
-   await refresh();
-
-  }catch(err){
-   console.error('Erro inesperado na moderação:',err);
-   msg('moderMsg','Erro inesperado: '+(err.message||String(err)));
-   window.alert('Erro inesperado: '+(err.message||String(err)));
-  }finally{
-   b.disabled=false;
-   b.textContent=originalText;
-  }
- }
- function chart(id,type,labels,data){if(charts[id])charts[id].destroy();charts[id]=new Chart($(id),{type,data:{labels,datasets:[{data,backgroundColor:['#155b45','#e69b36','#5d8db8','#9b83b8','#d47765','#82a69a','#b9c66b']}]},options:{responsive:true,maintainAspectRatio:false}})}
+ const counts={pending:0,approved:0,rejected:0};records.forEach(r=>counts[r.status]=(counts[r.status]||0)+1);
+ $('total').textContent=records.length;$('pend').textContent=counts.pending;$('ok').textContent=counts.approved;$('no').textContent=counts.rejected;
+ if(!isModerator()){$('rows').innerHTML='<tr><td colspan="4">Acesso restrito a moderadores.</td></tr>';return}
+ $('rows').innerHTML=records.map(p=>`<tr><td><b>${esc(p.name)}</b><br><small>${new Date(p.created_at).toLocaleString('pt-BR')}</small>${detailsMarkup(p)}${mediaMarkup(p.media)}</td><td>${esc(p.lat)}, ${esc(p.lng)}</td><td><span class="status ${esc(p.status)}">${p.status==='approved'?'Aprovado':p.status==='rejected'?'Rejeitado':'Pendente'}</span></td><td><div class="actions"><button data-id="${p.id}" data-action="edit">Editar</button><button class="danger" data-id="${p.id}" data-action="delete">Excluir</button>${p.status==='pending'?`<button class="primary" data-id="${p.id}" data-status="approved">Aprovar</button><button class="danger" data-id="${p.id}" data-status="rejected">Rejeitar</button>`:''}</div></td></tr>`).join('')||'<tr><td colspan="4">Nenhuma contribuição.</td></tr>';
+}
+function openEditModal(p){
+ if(!isModerator())return;
+ $('editId').value=p.id;$('editName').value=p.name||'';$('editCategory').value=p.category||'Outro';$('editPrice').value=p.price_range||'Não informado';$('editFood').value=p.food_type||'';$('editRating').value=p.rating??'';$('editAccess').value=p.accessibility||'Não informado';$('editHours').value=p.hours||'';$('editDesc').value=p.description||'';$('editLat').value=p.lat??'';$('editLng').value=p.lng??'';$('editFiles').value='';msg('editMsg','');
+ $('editExistingMedia').innerHTML=(p.media||[]).map(m=>`<div class="existing-media">${m.media_type==='video'?`<video controls src="${esc(m.url)}"></video>`:`<img src="${esc(m.url)}" alt="">`}<span>${esc(m.original_name||'Arquivo')}</span><label><input type="checkbox" class="remove-media" value="${esc(m.id)}"> Excluir</label></div>`).join('')||'<p class="sub">Nenhum arquivo anexado.</p>';
+ $('editModal').classList.remove('hidden');
+}
+function closeEditModal(){$('editModal').classList.add('hidden')}
+async function saveContributionEdit(e){
+ e.preventDefault();if(!user||!isModerator()){msg('editMsg','Acesso não autorizado.');return}
+ const id=$('editId').value,p=records.find(x=>String(x.id)===String(id));if(!p){msg('editMsg','Registro não encontrado.');return}
+ const files=[...$('editFiles').files],removeIds=[...document.querySelectorAll('.remove-media:checked')].map(x=>x.value),remaining=(p.media||[]).filter(m=>!removeIds.includes(String(m.id))).length;
+ if(remaining+files.length>5){msg('editMsg','O limite é de 5 mídias por contribuição.');return}
+ if(files.some(f=>f.size>20*1024*1024)){msg('editMsg','Cada arquivo deve ter no máximo 20 MB.');return}
+ const payload={name:$('editName').value.trim(),category:$('editCategory').value,price_range:$('editPrice').value,food_type:$('editFood').value.trim(),rating:$('editRating').value?Number($('editRating').value):null,accessibility:$('editAccess').value,hours:$('editHours').value.trim(),description:$('editDesc').value.trim(),lat:Number($('editLat').value),lng:Number($('editLng').value)};
+ if(!payload.name||!Number.isFinite(payload.lat)||!Number.isFinite(payload.lng)){msg('editMsg','Informe nome e coordenadas válidas.');return}
+ const btn=$('editSave');btn.disabled=true;msg('editMsg','Salvando…');
+ try{
+  const {data,error}=await db.from('contributions').update(payload).eq('id',id).select('id').maybeSingle();if(error)throw error;if(!data)throw new Error('Nenhum registro atualizado. Verifique a política RLS de UPDATE.');
+  for(const file of files){const clean=file.name.replace(/[^a-zA-Z0-9._-]/g,'_'),path=`${user.id}/${p.id}/${Date.now()}_${clean}`;const up=await db.storage.from(STORAGE_BUCKET).upload(path,file,{upsert:false,contentType:file.type});if(up.error)throw up.error;const meta=await db.from('contribution_media').insert({contribution_id:p.id,storage_path:path,media_type:file.type.startsWith('video/')?'video':'image',original_name:file.name});if(meta.error){await db.storage.from(STORAGE_BUCKET).remove([path]);throw meta.error}}
+  if(removeIds.length){const chosen=(p.media||[]).filter(m=>removeIds.includes(String(m.id))),paths=chosen.map(m=>m.storage_path).filter(Boolean);if(paths.length){const rm=await db.storage.from(STORAGE_BUCKET).remove(paths);if(rm.error)throw rm.error}const md=await db.from('contribution_media').delete().in('id',removeIds);if(md.error)throw md.error}
+  closeEditModal();msg('moderMsg','Contribuição atualizada.');await refresh();
+ }catch(err){console.error(err);msg('editMsg','Falha ao salvar: '+(err.message||String(err))+' Verifique RLS e Storage.')}
+ finally{btn.disabled=false}
+}
+async function deleteContribution(id){
+ const p=records.find(x=>String(x.id)===String(id));if(!p)throw new Error('Registro não encontrado.');
+ const paths=(p.media||[]).map(m=>m.storage_path).filter(Boolean);
+ if(paths.length){const rm=await db.storage.from(STORAGE_BUCKET).remove(paths);if(rm.error)throw rm.error}
+ if((p.media||[]).length){const md=await db.from('contribution_media').delete().eq('contribution_id',id);if(md.error)throw md.error}
+ const result=await db.from('contributions').delete().eq('id',id).select('id').maybeSingle();if(result.error)throw result.error;if(!result.data)throw new Error('Registro não excluído. Verifique RLS de DELETE.');
+}
+async function moderateAction(e){
+ const btn=e.target.closest('button[data-id]');if(!btn)return;if(!user||!isModerator()){msg('moderMsg','Acesso não autorizado.');return}
+ const id=btn.dataset.id,action=btn.dataset.action,status=btn.dataset.status;
+ if(action==='edit'){const p=records.find(x=>String(x.id)===String(id));if(p)openEditModal(p);return}
+ if(action==='delete'){const p=records.find(x=>String(x.id)===String(id));if(!p||!confirm(`Excluir "${p.name}" e todos os anexos? Esta ação não pode ser desfeita.`))return;btn.disabled=true;msg('moderMsg','Excluindo registro e mídias…');try{await deleteContribution(id);msg('moderMsg','Contribuição e anexos excluídos.');await refresh()}catch(err){console.error(err);msg('moderMsg','Falha ao excluir: '+(err.message||String(err)));alert('Falha ao excluir: '+(err.message||String(err)))}finally{btn.disabled=false}return}
+ if(!['approved','rejected'].includes(status))return;
+ const label=status==='approved'?'aprovar':'rejeitar';if(!confirm(`Deseja realmente ${label} esta contribuição?`))return;
+ btn.disabled=true;try{const result=await db.from('contributions').update({status,moderated_by:user.id,moderated_at:new Date().toISOString()}).eq('id',id).eq('status','pending').select('id').maybeSingle();if(result.error)throw result.error;if(!result.data)throw new Error('Nenhum registro atualizado. Verifique RLS e o status atual.');msg('moderMsg','Decisão registrada com sucesso.');await refresh()}catch(err){msg('moderMsg','Falha: '+(err.message||String(err)));alert(err.message||String(err))}finally{btn.disabled=false}
+}
+function chart(id,type,labels,data){if(charts[id])charts[id].destroy();charts[id]=new Chart($(id),{type,data:{labels,datasets:[{data,backgroundColor:['#155b45','#e69b36','#5d8db8','#9b83b8','#d47765','#82a69a','#b9c66b']}]},options:{responsive:true,maintainAspectRatio:false}})}
  function analytics(){
   if(!isAnalyst()){['approvedN','catsN','avg','accessN'].forEach(id=>$(id).textContent='—');return}
   const a=records.filter(p=>p.status==='approved'),ratings=a.filter(p=>p.rating).map(p=>Number(p.rating)),count=k=>{let o={};a.forEach(p=>{let v=p[k]||'Não informado';o[v]=(o[v]||0)+1});return o},st=['pending','approved','rejected'].map(s=>records.filter(p=>p.status===s).length);
