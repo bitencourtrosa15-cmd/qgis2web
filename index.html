@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Referência da imagem da fachada: ARQUIDIOCESE DE BELO HORIZONTE. PUC Minas. Belo Horizonte, [s. d.]. Disponível em: https://arquidiocesebh.org.br/arquidiocese/atuacao/educacional/puc-minas/. Acesso em: 8 dez. 2026. -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -27,11 +28,130 @@ label{display:block;font-weight:bold;font-size:13px;margin:10px 0 5px}input,sele
 .charts .card{height:300px}.charts canvas{max-height:240px}.hidden{display:none!important}.msg{font-size:12px;color:var(--muted);margin-top:7px;min-height:16px}.userpill{font-size:12px;background:#e9f2ed;border-radius:20px;padding:7px 10px}
 footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 @media(max-width:850px){.grid{grid-template-columns:1fr}#map{height:420px}.stats{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}.authfields{width:100%}.authfields input{flex:1;min-width:120px}}
+
+
+/* Experiência cartográfica: mapa como elemento central da plataforma */
+.map-workspace{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px;align-items:start}
+.map-filters{position:sticky;top:78px;padding:17px}
+.filter-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.filter-heading h2,.map-titlebar h2{margin:3px 0 8px;color:var(--g)}
+.filter-count{font-size:11px;font-weight:800;background:#e8f1e9;color:var(--g);padding:5px 8px;border-radius:20px;white-space:nowrap}
+.map-filters input,.map-filters select{width:100%;font-size:13px}
+.map-filters label{margin-top:13px}
+.filter-actions{display:grid;grid-template-columns:1fr;gap:7px;margin-top:16px}
+.filter-actions button{width:100%;font-size:12px}
+.map-legend{border-top:1px solid var(--line);margin-top:18px;padding-top:13px}
+.map-legend h3{font-size:14px;margin:0 0 10px;color:var(--g)}
+.legend-item{display:flex;align-items:center;gap:9px;font-size:12px;margin:8px 0;color:#40564a}
+.legend-dot{width:13px;height:13px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 0 0 1px #87988b;flex:none}
+.legend-dot.restaurant{background:#247a54}.legend-dot.university{background:#315bb5}.legend-dot.snack{background:#df8a24}.legend-dot.cafe{background:#8654a8}.legend-dot.truck{background:#c84d58}.legend-dot.other{background:#65756c}
+.legend-note{font-size:10px;line-height:1.45;color:var(--muted);margin:12px 0 0}
+.map-titlebar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 2px 10px}
+.map-titlebar h2{font-size:22px}.map-titlebar p{margin:0}
+.map-card{padding:10px;margin-bottom:14px}
+#map{height:min(72vh,760px);min-height:540px;border-radius:9px}
+.contribution-card{margin-bottom:14px}
+.leaflet-popup-content{min-width:210px;max-width:300px}.leaflet-popup-content p{margin:7px 0;font-size:12px}
+.map-marker{width:28px;height:28px;border:2px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 2px 7px #17251c66;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:800}
+.map-marker span{transform:rotate(45deg)}
+.map-marker.restaurant{background:#247a54}.map-marker.university{background:#315bb5}.map-marker.snack{background:#df8a24}.map-marker.cafe{background:#8654a8}.map-marker.truck{background:#c84d58}.map-marker.other{background:#65756c}
+.records-below{margin-top:14px}
+.hero{min-height:190px;grid-template-columns:1.3fr .7fr}.hero-copy{padding:20px 22px}.hero-photo,.hero-photo img{min-height:190px;height:190px}
+@media(max-width:950px){.map-workspace{grid-template-columns:250px minmax(0,1fr)}#map{min-height:500px;height:65vh}}
+@media(max-width:760px){.map-workspace{grid-template-columns:1fr}.map-filters{position:static;order:1}.map-main{order:2}.map-titlebar{align-items:flex-start;flex-direction:column}.map-titlebar button{width:100%}#map{height:62vh;min-height:420px}.filter-actions{grid-template-columns:1fr 1fr}.hero{grid-template-columns:1fr}.hero-photo,.hero-photo img{height:150px;min-height:150px}}
+
+
+/* Formulário de contribuição em quatro etapas */
+.wizard-progress{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:18px 0 22px}
+.wizard-step{display:flex;align-items:center;gap:7px;padding:9px 7px;border-bottom:3px solid var(--line);color:var(--muted);font-size:11px}
+.wizard-step b{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#edf0ed;color:#53665a;flex:none}
+.wizard-step.active,.wizard-step.done{border-color:var(--g);color:var(--g);font-weight:800}
+.wizard-step.active b,.wizard-step.done b{background:var(--g);color:#fff}
+.form-stage{display:none}.form-stage.active{display:block}.form-stage h3{color:var(--g);margin:4px 0 15px}
+.wizard-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
+#wizardStepText{font-size:12px;color:var(--muted);font-weight:700}
+.preview{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.preview img,.preview video{width:130px;height:100px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#f2f4f2}
+.media-issues{font-size:12px;color:#9b3d32;margin:8px 0}.media-issues:empty{display:none}
+.review-summary{background:#f5f8f5;border:1px solid var(--line);border-radius:9px;padding:13px;margin:12px 0}
+.review-row{display:grid;grid-template-columns:150px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid #e5ebe5;font-size:13px}.review-row:last-child{border:0}
+.confirm-check{display:flex;align-items:flex-start;gap:9px;margin:15px 0}.confirm-check input{width:auto;margin-top:3px}
+.submit-result{padding:12px;border-radius:8px;margin:10px 0;font-size:13px}.submit-result.success{background:#eaf5ec;color:#205b35}.submit-result.warning{background:#fff5e5;color:#82530c}
+.record-item .edit-pending{margin-top:10px}
+@media(max-width:650px){.wizard-progress{grid-template-columns:repeat(2,1fr)}.wizard-step{font-size:10px}.review-row{grid-template-columns:1fr;gap:2px}.wizard-actions{flex-wrap:wrap}.wizard-actions button{flex:1}}
+
+/* Identidade visual GeoAlimentação */
+:root{--g:#174d3a;--g2:#397a57;--lime:#a8c957;--gold:#d9a441;--bg:#f4f7f3;--line:#dce7dd;--ink:#1d3027;--muted:#63756a}
+body{font-family:Inter,Arial,sans-serif;background:var(--bg);line-height:1.55}
+.site-header{background:#fff;color:var(--ink);padding:8px max(18px,calc((100% - 1250px)/2));min-height:118px;box-shadow:0 2px 14px #183c2510;display:flex;justify-content:space-between;align-items:center;gap:18px}
+.brand{display:block;width:min(430px,68vw);line-height:0}.brand img{display:block;width:100%;height:auto;max-height:112px;object-fit:contain;object-position:left center}.header-status{display:flex;align-items:center;justify-content:flex-end}.userpill{background:#edf4ed;color:var(--g);border:1px solid #d8e6d9}
+main{margin:26px auto 36px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;background:linear-gradient(115deg,#eaf2e9,#f7f8f2);border:1px solid #dfe9dc;border-radius:20px;overflow:hidden;margin-bottom:22px;min-height:310px}
+.hero-copy{padding:34px 16px 34px 38px}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:800;color:var(--g2)}
+.hero h1{font-size:clamp(25px,2.45vw,34px);line-height:1.14;color:var(--g);margin:10px 0 13px;max-width:650px}.hero-copy>p{font-size:15px;line-height:1.6;max-width:650px;color:#52675b;margin:0}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.hero-actions button{padding:12px 18px;border-radius:9px}.hero-secondary{background:#fff;border:1px solid #b8cdbb;color:var(--g)}
+.hero-points{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:22px;color:#54705d;font-size:12px;font-weight:700}
+.hero-photo{height:100%;min-height:310px;position:relative}.hero-photo:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#10291b99)}.hero-photo img{width:100%;height:100%;min-height:310px;object-fit:cover;display:block}.hero-photo span{position:absolute;z-index:1;bottom:17px;right:20px;color:#fff;font-size:12px;font-weight:700;text-shadow:0 1px 4px #000}
+.hero-photo .photo-credit{position:absolute;z-index:1;bottom:3px;left:20px;right:20px;color:#fff;font-size:10px;line-height:1.3;text-shadow:0 1px 4px #000;text-align:left}
+.hero-photo .photo-credit a{color:#fff;text-decoration:underline;font-weight:700}
+.authbar{border:1px solid var(--line);box-shadow:0 3px 14px #173b2410;border-radius:13px}.authbar>div:first-child b{color:var(--g)}
+nav{position:sticky;top:0;z-index:900;background:#f4f7f3eF;padding:10px 0;backdrop-filter:blur(8px);border-bottom:1px solid #dce7dd;margin-bottom:18px}
+nav button{border:1px solid #d6e2d8;background:#fff;color:#355b45}nav button.active,.primary{background:var(--g);color:white}button{transition:background .18s,transform .18s}button:hover{filter:brightness(.97);transform:translateY(-1px)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d9a44188;outline-offset:2px}
+.card{border-color:var(--line);box-shadow:0 4px 16px #173b2409;border-radius:14px}.card h2,.card h3{color:var(--g)}.section-intro{margin:8px 0 18px}.section-intro h2{font-size:25px;color:var(--g);margin:5px 0}.section-intro p{color:var(--muted);max-width:850px;margin:0}
+#map{height:560px;border:1px solid var(--line)}.map-card,.contribution-card{align-self:start}.stat strong{color:var(--g)}
+footer{background:#e8f0e8;border-top:1px solid #d5e2d6;margin-top:38px;padding:28px max(18px,calc((100% - 1250px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;text-align:left;color:#53685a}footer p{margin:0;font-size:12px}.footer-brand img{width:210px;height:55px;object-fit:contain;object-position:left center}.footer-brand p{margin-top:3px}footer a{color:var(--g);font-weight:700;text-decoration:none}
+@media(max-width:850px){.site-header{min-height:88px}.brand{width:min(350px,72vw)}.brand img{max-height:78px}.hero{grid-template-columns:1fr;gap:0}.hero-copy{padding:26px 22px}.hero-photo,.hero-photo img{min-height:210px;height:210px}.hero-photo:after{inset:40% 0 0}.hero-points{gap:8px 12px}nav{position:relative;top:auto}#map{height:430px}}
+@media(max-width:520px){.site-header{padding:8px 14px;align-items:center}.brand{max-width:72vw}.brand{width:min(270px,70vw)}.brand img{max-height:62px}.header-status .userpill{font-size:10px;padding:5px 7px}.hero h1{font-size:29px}.hero-actions button{flex:1}.hero-points{display:grid;grid-template-columns:1fr 1fr}.authbar{align-items:flex-start}.stats{grid-template-columns:1fr 1fr}footer{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Painel de moderação ampliado */
+.moderation-toolbar{display:flex;gap:10px;align-items:end;justify-content:space-between;flex-wrap:wrap;margin:14px 0}
+.moderation-toolbar input,.moderation-toolbar select{min-width:190px}
+.moderation-list{display:grid;gap:14px}
+.moderation-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:0 3px 13px #173b2408}
+.moderation-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:12px}
+.moderation-head h3{margin:0 0 4px;color:var(--g);font-size:19px}
+.moderation-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+.moderation-meta>div{background:#f5f8f5;border-radius:8px;padding:9px;font-size:12px;overflow-wrap:anywhere}
+.moderation-meta b{display:block;color:var(--g);margin-bottom:3px}
+.moderation-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin:12px 0}
+.moderation-fields p{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.moderation-fields b{color:#3f5c49}
+.moderation-section{border-top:1px solid var(--line);padding-top:11px;margin-top:11px}
+.moderation-section h4{margin:0 0 8px;color:var(--g)}
+.moderation-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.moderation-actions button{min-width:105px}
+.moderation-history{margin-top:28px}
+.history-item{padding:10px 12px;border-left:3px solid #8aa994;background:#f7faf7;margin:8px 0;border-radius:0 8px 8px 0;font-size:13px}
+.history-item p{margin:3px 0}
+.rejection-dialog{position:fixed;inset:0;background:#0009;z-index:3000;display:flex;align-items:center;justify-content:center;padding:16px}
+.rejection-dialog .modal-card{width:min(520px,100%)}
+.rejection-dialog textarea{width:100%;min-height:110px}
+@media(max-width:700px){.moderation-meta,.moderation-fields{grid-template-columns:1fr}.moderation-toolbar input,.moderation-toolbar select{width:100%}}
+
 </style>
 </head>
 <body>
-<header><div><h1>GeoAlimentação | PUC Minas</h1><p>Mapa colaborativo dos espaços de alimentação — Coração Eucarístico</p></div><span id="connection" class="userpill">Conectando…</span></header>
-<main>
+<header class="site-header">
+ <a class="brand" href="#inicio" aria-label="GeoAlimentação, início"><img src="./logo-geoalimentacao.png" alt="GeoAlimentação — Mapeamento colaborativo dos espaços de alimentação — PUC Minas"></a>
+ <div class="header-status"><span id="connection" class="userpill">Conectando…</span></div>
+</header>
+<main id="inicio">
+<section class="hero" aria-labelledby="hero-title">
+ <div class="hero-copy"><span class="eyebrow">PUC Minas · Coração Eucarístico</span><h1 id="hero-title">GeoAlimentação – Mapeamento Colaborativo dos Espaços de Alimentação da PUC Minas</h1>
+ <p>Plataforma geocolaborativa destinada à identificação, ao mapeamento e à análise espacial dos estabelecimentos e pontos de alimentação no campus Coração Eucarístico da PUC Minas. Por meio da participação da comunidade universitária, busca reunir informações sobre localização, categorias alimentares, preços, acessibilidade e características dos espaços, contribuindo para a produção de conhecimento sobre o território universitário.</p>
+ <div class="hero-actions"><button class="primary" type="button" data-jump="contrib">Explorar o mapa</button><button type="button" data-jump="contrib" class="hero-secondary">Quero contribuir</button></div>
+ <div class="hero-points"><span>⌖ Informação geográfica</span><span>♧ Participação colaborativa</span><span>✓ Dados compartilhados</span></div></div>
+ <div class="hero-photo">
+  <img src="./fachada-puc-minas.webp" alt="Fachada da Pontifícia Universidade Católica de Minas Gerais, campus Coração Eucarístico">
+  <span>PUC Minas · Coração Eucarístico</span>
+  <small class="photo-credit">
+    Fonte: <a href="https://arquidiocesebh.org.br/arquidiocese/atuacao/educacional/puc-minas/"
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Consultar a página da PUC Minas na Arquidiocese de Belo Horizonte">Arquidiocese de Belo Horizonte (s.d.)</a>.
+  </small>
+</div>
+</section>
 <section class="authbar">
  <div><b>Acesso à plataforma</b><div class="sub">Entre ou crie sua conta para contribuir. O perfil é atribuído pelo administrador.</div></div>
  <div id="authForms" class="authfields">
@@ -42,26 +162,89 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
  <div id="signedIn" class="hidden"><span id="who" class="userpill"></span> <button id="logout">Sair</button></div>
  <div id="authMsg" class="msg"></div>
 </section>
-<nav><button class="active" data-tab="contrib">1. WebMapa / Contribuidor</button><button data-tab="moder">2. Moderação</button><button data-tab="analise">3. Análise</button></nav>
+<nav aria-label="Áreas da plataforma"><button class="active" data-tab="contrib">⌖ Mapa e contribuições</button><button data-tab="moder">✓ Moderação</button><button data-tab="analise">▥ Análise de dados</button></nav>
 
-<section id="contrib" class="panel active"><div class="grid">
-<div class="card"><h2>Mapa de alimentação</h2><p class="sub">Clique no mapa para selecionar a localização. Os registros aprovados são compartilhados entre os usuários.</p><div id="map"></div><p class="note">O centro inicial é aproximado. Confira os limites, edificações e locais em campo antes de utilizar os dados como informação oficial.</p><h3>Registros de alimentação</h3><p class="sub">Registros aprovados e, quando conectado, suas próprias contribuições pendentes ou rejeitadas.</p><div id="contributionList" class="record-list"><p class="sub">Carregando registros...</p></div> </div>
-<div class="card"><h2>Registrar contribuição</h2><p class="sub">Faça login e selecione um ponto no mapa antes de enviar.</p>
-<form id="form">
-<label>Nome do local *</label><input id="name" required maxlength="120" placeholder="Nome do estabelecimento ou ponto">
-<div class="two"><div><label>Categoria *</label><select id="category" required><option value="">Selecione</option><option>Restaurante</option><option>Restaurante universitário</option><option>Cantina / lanchonete</option><option>Cafeteria</option><option>Food truck / trailer</option><option>Máquina de venda</option><option>Área de alimentação</option><option>Outro</option></select></div><div><label>Faixa de preço</label><select id="price"><option>Não informado</option><option>Econômico</option><option>Intermediário</option><option>Elevado</option></select></div></div>
-<label>Tipo de alimentação</label><input id="food" placeholder="Refeições, lanches, vegetariano...">
-<div class="two"><div><label>Avaliação (opcional)</label><select id="rating"><option value="">Não avaliado</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div><div><label>Acessibilidade</label><select id="access"><option>Não informado</option><option>Sim</option><option>Parcial</option><option>Não</option></select></div></div>
-<label>Horário de funcionamento</label><input id="hours">
-<label>Descrição / observações</label><textarea id="desc"></textarea>
-<label>Fotos e vídeos (máximo 5 arquivos, 20 MB cada)</label><input id="media" type="file" accept="image/*,video/*" multiple>
-<div id="preview" class="preview"></div><div id="coords" class="coords">Nenhum ponto selecionado. Clique no mapa.</div>
-<div class="actions"><button class="primary" id="send" type="submit">Enviar para moderação</button><button type="reset" id="clear">Limpar</button></div></form>
-<p class="note">As mídias serão enviadas ao Supabase Storage. Não envie imagens de pessoas sem autorização nem informações pessoais sensíveis.</p></div></div></section>
-
-<section id="moder" class="panel"><div class="card"><h2>Painel do moderador</h2><p class="sub">Área restrita a usuários com perfil moderador ou administrador.</p>
+<section id="contrib" class="panel active">
+ <div class="map-workspace">
+  <aside class="card map-filters" aria-label="Filtros do mapa">
+   <div class="filter-heading"><div><span class="eyebrow">Pesquisa espacial</span><h2>Filtrar locais</h2></div><span id="filterCount" class="filter-count">0 locais</span></div>
+   <label for="filterName">Nome do estabelecimento</label>
+   <input id="filterName" type="search" placeholder="Pesquisar pelo nome..." autocomplete="off">
+   <label for="filterCategory">Categoria de alimentação</label>
+   <select id="filterCategory">
+    <option value="">Todas as categorias</option>
+    <option>Restaurante</option><option>Restaurante universitário</option><option>Cantina / lanchonete</option><option>Cafeteria</option><option>Food truck / trailer</option><option>Máquina de venda</option><option>Área de alimentação</option><option>Outro</option>
+   </select>
+   <label for="filterFood">Tipo de alimentação</label>
+   <input id="filterFood" type="search" placeholder="Ex.: refeições, lanches, vegetariano...">
+   <label for="filterPrice">Faixa de preço</label>
+   <select id="filterPrice"><option value="">Todas as faixas</option><option>Econômico</option><option>Intermediário</option><option>Elevado</option><option>Não informado</option></select>
+   <label for="filterAccess">Acessibilidade</label>
+   <select id="filterAccess"><option value="">Todas</option><option>Sim</option><option>Parcial</option><option>Não</option><option>Não informado</option></select>
+   <div class="filter-actions"><button type="button" id="clearMapFilters">Limpar filtros</button><button type="button" id="campusExtent" class="primary">⌖ Ver campus completo</button></div>
+   <div class="map-legend">
+    <h3>Legenda · categorias</h3>
+    <div class="legend-item"><i class="legend-dot restaurant"></i> Restaurante</div>
+    <div class="legend-item"><i class="legend-dot university"></i> Restaurante universitário</div>
+    <div class="legend-item"><i class="legend-dot snack"></i> Cantina / lanchonete</div>
+    <div class="legend-item"><i class="legend-dot cafe"></i> Cafeteria</div>
+    <div class="legend-item"><i class="legend-dot truck"></i> Food truck / trailer</div>
+    <div class="legend-item"><i class="legend-dot other"></i> Outros pontos</div>
+    <p class="legend-note">Os marcadores exibem os locais aprovados e, para o usuário conectado, suas próprias contribuições.</p>
+   </div>
+  </aside>
+  <div class="map-main">
+   <div class="map-titlebar"><div><span class="eyebrow">PUC Minas · Coração Eucarístico</span><h2>Mapa colaborativo da alimentação</h2><p class="sub">Explore os pontos, selecione um local e consulte suas informações.</p></div><button type="button" id="campusExtentTop" class="primary">⌖ Extensão do campus</button></div>
+   <div class="card map-card"><div id="map" aria-label="Mapa interativo dos espaços de alimentação no campus Coração Eucarístico"></div><p class="note">A localização inicial é uma referência aproximada. Os pontos são colaborativos e devem ser verificados em campo antes de uso como informação oficial.</p></div>
+   <div class="card contribution-card"><h2>Compartilhe um local</h2><p class="sub">Preencha as informações em quatro etapas. A contribuição ficará aguardando moderação.</p>
+    <div class="wizard-progress" id="wizardProgress" aria-label="Etapas do formulário">
+     <div class="wizard-step active" data-step-indicator="0"><b>01</b><span>Identificação</span></div>
+     <div class="wizard-step" data-step-indicator="1"><b>02</b><span>Características</span></div>
+     <div class="wizard-step" data-step-indicator="2"><b>03</b><span>Registro audiovisual</span></div>
+     <div class="wizard-step" data-step-indicator="3"><b>04</b><span>Confirmação</span></div>
+    </div>
+    <form id="form">
+     <section class="form-stage active" data-stage="0">
+      <h3>01 · Identificação do local</h3>
+      <label>Nome do estabelecimento *</label><input id="name" required maxlength="120" placeholder="Nome do estabelecimento ou ponto">
+      <div class="two"><div><label>Categoria *</label><select id="category" required><option value="">Selecione</option><option>Restaurante</option><option>Restaurante universitário</option><option>Cantina / lanchonete</option><option>Cafeteria</option><option>Food truck / trailer</option><option>Máquina de venda</option><option>Área de alimentação</option><option>Outro</option></select></div><div><label>Tipo de alimentação</label><input id="food" placeholder="Refeições, lanches, vegetariano..."></div></div>
+      <div id="coords" class="coords">Nenhum ponto selecionado. Clique no mapa para indicar a localização.</div>
+      <p class="note">Selecione no mapa a localização do estabelecimento antes de avançar.</p>
+     </section>
+     <section class="form-stage" data-stage="1">
+      <h3>02 · Características do estabelecimento</h3>
+      <div class="two"><div><label>Faixa de preço</label><select id="price"><option>Não informado</option><option>Econômico</option><option>Intermediário</option><option>Elevado</option></select></div><div><label>Horário de funcionamento</label><input id="hours" placeholder="Ex.: segunda a sexta, 8h às 18h"></div></div>
+      <div class="two"><div><label>Acessibilidade</label><select id="access"><option>Não informado</option><option>Sim</option><option>Parcial</option><option>Não</option></select></div><div><label>Avaliação (opcional)</label><select id="rating"><option value="">Não avaliado</option><option value="1">1 – Muito ruim</option><option value="2">2 – Ruim</option><option value="3">3 – Regular</option><option value="4">4 – Bom</option><option value="5">5 – Muito bom</option></select></div></div>
+      <label>Opções alimentares disponíveis</label><input id="foodOptions" placeholder="Ex.: vegetariana, vegana, sem glúten, sem lactose">
+     </section>
+     <section class="form-stage" data-stage="2">
+      <h3>03 · Registro audiovisual</h3>
+      <label>Fotografias e vídeos (máximo 5 arquivos, 20 MB cada)</label><input id="media" type="file" accept="image/*,video/*" multiple>
+      <div id="preview" class="preview"></div><div id="mediaIssues" class="media-issues" aria-live="polite"></div>
+      <label>Descrição complementar</label><textarea id="desc" rows="4" placeholder="Descreva características, serviços ou informações relevantes do local."></textarea>
+      <p class="note">Confira a pré-visualização. Arquivos com falha de envio serão identificados individualmente após o envio.</p>
+     </section>
+     <section class="form-stage" data-stage="3">
+      <h3>04 · Confirmação</h3>
+      <p>Confira os dados antes de enviar sua contribuição.</p>
+      <div id="reviewSummary" class="review-summary"></div>
+      <label class="confirm-check"><input type="checkbox" id="confirmAccuracy" required> Confirmo que as informações fornecidas correspondem ao que observei.</label>
+      <div id="submitResult" class="submit-result" aria-live="polite"></div>
+     </section>
+     <div class="wizard-actions"><button type="button" id="wizardBack" disabled>Voltar</button><span id="wizardStepText">Etapa 1 de 4</span><button type="button" class="primary" id="wizardNext">Próxima etapa</button><button type="submit" class="primary hidden" id="send">Enviar contribuição</button></div>
+    </form>
+    <p class="note">O sistema registra automaticamente o usuário autenticado e a data de criação (quando configurada como padrão na tabela do Supabase). Não envie imagens de pessoas sem autorização nem informações pessoais sensíveis.</p>
+   </div>
+   <div class="card records-below"><h2>Registros de alimentação</h2><p class="sub">Registros aprovados e, quando conectado, suas próprias contribuições pendentes ou rejeitadas.</p><div id="contributionList" class="record-list"><p class="sub">Carregando registros...</p></div></div>
+  </div>
+ </div>
+</section>
+<section id="moder" class="panel"><div class="card"><h2>Painel de moderação</h2><p class="sub">Analise todos os dados e abra fotografias e vídeos antes de registrar sua decisão. Acesso restrito a moderadores e administradores.</p>
 <div class="stats"><div class="card stat"><strong id="total">0</strong><span>Recebidas</span></div><div class="card stat"><strong id="pend">0</strong><span>Pendentes</span></div><div class="card stat"><strong id="ok">0</strong><span>Aprovadas</span></div><div class="card stat"><strong id="no">0</strong><span>Rejeitadas</span></div></div>
-<div class="tablewrap"><table><thead><tr><th>Contribuição completa e anexos</th><th>Coordenadas</th><th>Status</th><th>Ações</th></tr></thead><tbody id="rows"></tbody></table></div><p id="moderMsg" class="msg"></p></div></section>
+<div class="moderation-toolbar"><div><label for="moderFilter">Filtrar contribuições</label><input id="moderFilter" type="search" placeholder="Nome do local ou contribuidor"></div><div><label for="moderStatus">Situação</label><select id="moderStatus"><option value="all">Todas</option><option value="pending">Pendentes</option><option value="approved">Aprovadas</option><option value="rejected">Rejeitadas</option></select></div><button type="button" id="moderRefresh">Atualizar painel</button></div>
+<div id="moderationList" class="moderation-list"><p class="sub">Carregando contribuições…</p></div><p id="moderMsg" class="msg" role="status" aria-live="polite"></p>
+<div class="moderation-history"><h3>Histórico de decisões</h3><p class="sub">Registro cronológico de aprovações e rejeições, com responsável e justificativa.</p><div id="moderationHistory"><p class="sub">O histórico será exibido após a instalação da atualização SQL no Supabase.</p></div></div></div></section>
+<div id="rejectDialog" class="rejection-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="rejectTitle"><div class="modal-card"><h2 id="rejectTitle">Justificativa da rejeição</h2><p class="sub">Informe obrigatoriamente o motivo para que o contribuidor possa compreender o que precisa ser corrigido.</p><label for="rejectReason">Motivo da rejeição *</label><textarea id="rejectReason" maxlength="1500" required placeholder="Descreva de forma clara o motivo da rejeição…"></textarea><p id="rejectMsg" class="msg"></p><div class="actions"><button type="button" id="confirmReject" class="danger">Confirmar rejeição</button><button type="button" id="cancelReject">Cancelar</button></div></div></div>
 
 <section id="analise" class="panel"><div class="card"><h2>Dashboard analítico</h2><p class="sub">Indicadores baseados nos registros aprovados e compartilhados.</p>
 <div class="stats"><div class="card stat"><strong id="approvedN">0</strong><span>Pontos aprovados</span></div><div class="card stat"><strong id="catsN">0</strong><span>Categorias</span></div><div class="card stat"><strong id="avg">—</strong><span>Avaliação média</span></div><div class="card stat"><strong id="accessN">0</strong><span>Acessibilidade: sim</span></div></div>
@@ -75,7 +258,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="two"><div><label>Latitude</label><input id="editLat" type="number" step="any" required></div><div><label>Longitude</label><input id="editLng" type="number" step="any" required></div></div>
 <label>Mídias existentes</label><div id="editExistingMedia"></div><p class="sub">Marque os arquivos que deseja excluir.</p><label>Adicionar fotos/vídeos (máximo total de 5; 20 MB cada)</label><input id="editFiles" type="file" accept="image/*,video/*" multiple>
 <p id="editMsg" class="msg"></p><div class="actions"><button class="primary" id="editSave" type="submit">Salvar alterações</button><button type="button" id="editCancel">Cancelar</button></div></form></div></div>
-</main><footer>GeoAlimentação PUC Minas · Aplicação demonstrativa · Dados sujeitos à validação de campo.</footer>
+</main><footer><div class="footer-brand"><img src="./logo-geoalimentacao.png" alt="GeoAlimentação"><p>Mapeamento colaborativo dos espaços de alimentação</p></div><p><strong>GeoAlimentação · PUC Minas</strong><br>Projeto colaborativo de informação geográfica. Os registros dependem de validação e atualização pelos participantes.</p><a href="#inicio">Voltar ao início ↑</a></footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -86,7 +269,7 @@ const STORAGE_BUCKET = "geoalimentacao-midias";
 
 (() => {
  const $=id=>document.getElementById(id),center=[-19.9247,-43.9925];
- let db=null,user=null,profile=null,selected=null,map,markers=[],charts={},records=[];
+ let db=null,user=null,profile=null,selected=null,map,markers=[],charts={},records=[],profileNames={},moderationHistory=[],rejectingId=null;
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const configured=SUPABASE_URL.startsWith('https://')&&!SUPABASE_URL.includes('COLE_AQUI')&&!SUPABASE_ANON_KEY.includes('COLE_AQUI');
  function msg(id,t){$(id).textContent=t||''}
@@ -96,7 +279,7 @@ const STORAGE_BUCKET = "geoalimentacao-midias";
   );
  }
  function isAnalyst(){
-  return !!profile && ['analyst','moderator','admin'].includes(
+  return !!profile && ['moderator','admin'].includes(
     String(profile.role || '').toLowerCase().trim()
   );
  }
@@ -134,12 +317,34 @@ const STORAGE_BUCKET = "geoalimentacao-midias";
  async function refresh(){
   if(!db)return;
   const {data,error}=await db.from('contributions')
-   .select('id,name,category,price_range,food_type,rating,accessibility,hours,description,lat,lng,status,created_at,user_id')
+   .select('id,name,category,price_range,food_type,rating,accessibility,hours,description,lat,lng,status,created_at,user_id,moderated_by,moderated_at,rejection_reason')
    .order('created_at',{ascending:false});
   if(error){console.error('Erro ao carregar contribuições:',error);msg('authMsg','Erro ao carregar contribuições: '+error.message);return}
   records=data||[];
   await loadContributionMedia();
-  drawMarkers();renderContributionList();renderModeration();analytics();
+  await loadModerationContext();
+  applyMapFilters();renderContributionList();renderModeration();analytics();
+ }
+
+ async function loadModerationContext(){
+  profileNames={};moderationHistory=[];
+  if(!isModerator())return;
+  const ids=[...new Set(records.map(r=>r.user_id).filter(Boolean))];
+  if(ids.length){
+   const {data,error}=await db.from('profiles').select('id,display_name').in('id',ids);
+   if(error){console.warn('Não foi possível consultar nomes dos contribuidores:',error.message)}
+   else (data||[]).forEach(p=>profileNames[p.id]=p.display_name||'');
+  }
+  const {data,error}=await db.from('moderation_history')
+   .select('id,contribution_id,contributor_id,moderator_id,previous_status,new_status,reason,created_at')
+   .order('created_at',{ascending:false}).limit(200);
+  if(error){console.warn('Histórico indisponível:',error.message);moderationHistory=[];return}
+  moderationHistory=data||[];
+  const moderatorIds=[...new Set(moderationHistory.map(h=>h.moderator_id).filter(Boolean))];
+  if(moderatorIds.length){
+   const {data:mods,error:modError}=await db.from('profiles').select('id,display_name').in('id',moderatorIds);
+   if(!modError)(mods||[]).forEach(p=>profileNames[p.id]=p.display_name||profileNames[p.id]||'');
+  }
  }
 
  async function loadContributionMedia(){
@@ -159,20 +364,18 @@ const STORAGE_BUCKET = "geoalimentacao-midias";
   for(const item of (data||[])){
    const parent=byId.get(String(item.contribution_id));
    if(!parent)continue;
-   // O bucket é público: usar URL pública direta para imagens e vídeos.
-   // createSignedUrl() não é necessário neste bucket e pode falhar conforme
-   // as permissões de leitura do Storage.
-   const {data:linkData}=db.storage
+   // Bucket privado: URL assinada temporária, emitida somente após
+   // validação das políticas de acesso do Storage no Supabase.
+   const {data:linkData,error:linkError}=await db.storage
     .from(STORAGE_BUCKET)
-    .getPublicUrl(item.storage_path);
-
-   const publicUrl=linkData?.publicUrl||null;
-   if(!publicUrl){
-    console.error('Não foi possível gerar URL pública da mídia:',item.storage_path);
+    .createSignedUrl(item.storage_path,3600);
+   const mediaUrl=linkData?.signedUrl||null;
+   if(linkError||!mediaUrl){
+    console.error('Não foi possível gerar URL assinada da mídia:',item.storage_path,linkError);
     parent.mediaError=true;
     continue;
    }
-   parent.media.push({...item,url:publicUrl});
+   parent.media.push({...item,url:mediaUrl});
   }
  }
 
@@ -195,27 +398,83 @@ const STORAGE_BUCKET = "geoalimentacao-midias";
  function renderContributionList(){
   const list=$('contributionList');if(!list)return;
   const items=visibleRecords();
-  list.innerHTML=items.map(p=>`<article class="record-item"><h3>${esc(p.name)}</h3><span class="status ${esc(p.status)}">${p.status==='approved'?'Aprovado':p.status==='rejected'?'Rejeitado':'Pendente'}</span>${detailsMarkup(p)}${mediaMarkup(p.media)}${p.mediaError?'<p class="media-error">Não foi possível carregar um ou mais anexos.</p>':''}</article>`).join('')||'<p class="sub">Ainda não há registros disponíveis para exibição.</p>';
+  list.innerHTML=items.map(p=>`<article class="record-item"><h3>${esc(p.name)}</h3><span class="status ${esc(p.status)}">${p.status==='approved'?'Aprovado':p.status==='rejected'?'Rejeitado':'Pendente'}</span>${detailsMarkup(p)}${p.status==='rejected'&&p.rejection_reason?`<div class="note"><b>Motivo da rejeição:</b> ${esc(p.rejection_reason)}</div>`:''}${mediaMarkup(p.media)}${p.mediaError?'<p class="media-error">Não foi possível carregar um ou mais anexos.</p>':''}${user&&p.user_id===user.id&&p.status==='pending'?`<button type="button" class="edit-pending" data-edit-pending="${esc(p.id)}">Editar contribuição pendente</button>`:''}</article>`).join('')||'<p class="sub">Ainda não há registros disponíveis para exibição.</p>';
  }
- function icon(status){let color=status==='approved'?'#18734e':status==='rejected'?'#b94343':'#d18a20';return L.divIcon({html:`<div style="width:17px;height:17px;border:3px solid white;border-radius:50%;background:${color};box-shadow:0 1px 5px #555"></div>`,iconSize:[17,17],iconAnchor:[8,8]})}
- function drawMarkers(){
+ function categoryKey(category){
+  const c=String(category||'').toLowerCase();
+  if(c.includes('universitário'))return 'university';
+  if(c.includes('cantina')||c.includes('lanchonete'))return 'snack';
+  if(c.includes('cafeteria'))return 'cafe';
+  if(c.includes('food truck')||c.includes('trailer'))return 'truck';
+  if(c.includes('restaurante'))return 'restaurant';
+  return 'other';
+ }
+ function categorySymbol(category){
+  const k=categoryKey(category);
+  return ({restaurant:'R',university:'U',snack:'L',cafe:'C',truck:'F',other:'•'})[k];
+ }
+ function icon(category){
+  const k=categoryKey(category);
+  return L.divIcon({className:'',html:`<div class="map-marker ${k}"><span>${categorySymbol(category)}</span></div>`,iconSize:[28,34],iconAnchor:[14,32],popupAnchor:[0,-30]});
+ }
+ function applyMapFilters(){
+  const name=($('filterName')?.value||'').trim().toLocaleLowerCase('pt-BR');
+  const category=($('filterCategory')?.value||'').trim().toLocaleLowerCase('pt-BR');
+  const food=($('filterFood')?.value||'').trim().toLocaleLowerCase('pt-BR');
+  const price=($('filterPrice')?.value||'').trim().toLocaleLowerCase('pt-BR');
+  const access=($('filterAccess')?.value||'').trim().toLocaleLowerCase('pt-BR');
+  const filtered=visibleRecords().filter(p=>
+   (!name||String(p.name||'').toLocaleLowerCase('pt-BR').includes(name))&&
+   (!category||String(p.category||'').toLocaleLowerCase('pt-BR')===category)&&
+   (!food||String(p.food_type||'').toLocaleLowerCase('pt-BR').includes(food))&&
+   (!price||String(p.price_range||'Não informado').toLocaleLowerCase('pt-BR')===price)&&
+   (!access||String(p.accessibility||'Não informado').toLocaleLowerCase('pt-BR')===access)
+  );
   markers.forEach(m=>map.removeLayer(m));markers=[];
-  visibleRecords().forEach(p=>{
+  filtered.forEach(p=>{
    if(!Number.isFinite(Number(p.lat))||!Number.isFinite(Number(p.lng)))return;
-   let m=L.marker([Number(p.lat),Number(p.lng)],{icon:icon(p.status)}).addTo(map);
-   m.bindPopup(`<b>${esc(p.name)}</b><br><span class="status ${esc(p.status)}">${p.status==='approved'?'Aprovado':p.status==='rejected'?'Rejeitado':'Pendente'}</span>${detailsMarkup(p)}${mediaMarkup(p.media)}`);
+   const m=L.marker([Number(p.lat),Number(p.lng)],{icon:icon(p.category)}).addTo(map);
+   const status=p.status==='approved'?'Aprovado':p.status==='rejected'?'Rejeitado':'Pendente';
+   m.bindPopup(`<div class="popup-place"><b>${esc(p.name)}</b><br><span class="status ${esc(p.status)}">${status}</span>${detailsMarkup(p)}${mediaMarkup(p.media)}</div>`);
    markers.push(m);
   });
+  const count=$('filterCount');
+  if(count)count.textContent=`${markers.length} ${markers.length===1?'local':'locais'}`;
+ }
+ function resetCampusExtent(){
+  if(!map)return;
+  map.setView(center,17,{animate:true});
+  setTimeout(()=>map.invalidateSize(),120);
  }
  async function init(){
   map=L.map('map').setView(center,17);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:20,attribution:'© OpenStreetMap'}).addTo(map);
   L.circle(center,{radius:350,color:'#21775a',fillOpacity:.04,dashArray:'5 5'}).addTo(map).bindTooltip('Referência aproximada do campus');
-  map.on('click',e=>{selected={lat:+e.latlng.lat.toFixed(7),lng:+e.latlng.lng.toFixed(7)};$('coords').textContent=`Localização selecionada: ${selected.lat}, ${selected.lng}`});
+  map.on('click',e=>{selected={lat:+e.latlng.lat.toFixed(7),lng:+e.latlng.lng.toFixed(7)};$('coords').textContent=`Localização selecionada: ${selected.lat}, ${selected.lng}`;$('coords').classList.add('selected')});
+  ['filterName','filterCategory','filterFood','filterPrice','filterAccess'].forEach(id=>{
+   const el=$(id);if(!el)return;
+   el.addEventListener(el.tagName==='INPUT'?'input':'change',applyMapFilters);
+  });
+  $('clearMapFilters').onclick=()=>{
+   ['filterName','filterCategory','filterFood','filterPrice','filterAccess'].forEach(id=>$(id).value='');
+   applyMapFilters();
+  };
+  $('campusExtent').onclick=resetCampusExtent;
+  $('campusExtentTop').onclick=resetCampusExtent;
   document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(b.classList.contains('hidden'))return;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));if(b.dataset.tab==='contrib')setTimeout(()=>map.invalidateSize(),80);if(b.dataset.tab==='analise')analytics()});
-  $('media').onchange=e=>{$('preview').innerHTML='';[...e.target.files].slice(0,5).forEach(f=>{let el=document.createElement(f.type.startsWith('video/')?'video':'img');el.src=URL.createObjectURL(f);if(el.tagName==='VIDEO')el.controls=true;$('preview').append(el)})};
+  document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>{const target=b.dataset.jump,tab=document.querySelector(`[data-tab=\"${target}\"]`);if(tab)tab.click();document.getElementById(target)?.scrollIntoView({behavior:'smooth',block:'start'})}));
+  $('media').onchange=e=>{
+   $('preview').innerHTML='';$('mediaIssues').textContent='';
+   const files=[...e.target.files];
+   if(files.length>5){$('mediaIssues').textContent='Foram selecionados mais de 5 arquivos. Serão considerados apenas os cinco primeiros.'}
+   files.slice(0,5).forEach(f=>{let el=document.createElement(f.type.startsWith('video/')?'video':'img');el.src=URL.createObjectURL(f);if(el.tagName==='VIDEO')el.controls=true;el.title=f.name;$('preview').append(el)});
+  };
+  $('wizardNext').onclick=()=>{if(!validateWizardStage())return;if(currentWizardStep<3){currentWizardStep++;showWizardStep();if(currentWizardStep===3)buildReview()}};
+  $('wizardBack').onclick=()=>{if(currentWizardStep>0){currentWizardStep--;showWizardStep()}};
+  $('clear').onclick=()=>{selected=null;editingContributionId=null;currentWizardStep=0;showWizardStep();$('coords').textContent='Nenhum ponto selecionado. Clique no mapa.';$('preview').innerHTML='';$('submitResult').innerHTML=''};
+  $('form').onsubmit=submitContribution;
   $('form').onsubmit=submitContribution;$('clear').onclick=()=>{selected=null;$('coords').textContent='Nenhum ponto selecionado. Clique no mapa.';$('preview').innerHTML=''};
   $('login').onclick=login;$('signup').onclick=signup;$('logout').onclick=logout;
-  $('rows').onclick=moderateAction;$('editForm').onsubmit=saveContributionEdit;$('editCancel').onclick=closeEditModal;$('csv').onclick=exportCSV;$('json').onclick=exportJSON;
+  $('moderationList').onclick=moderateAction;$('moderFilter').oninput=renderModeration;$('moderStatus').onchange=renderModeration;$('moderRefresh').onclick=refresh;$('confirmReject').onclick=confirmRejection;$('cancelReject').onclick=()=>{$('rejectDialog').classList.add('hidden');rejectingId=null};$('contributionList').onclick=e=>{const b=e.target.closest('[data-edit-pending]');if(b)beginPendingEdit(b.dataset.editPending)};$('editForm').onsubmit=saveContributionEdit;$('editCancel').onclick=closeEditModal;$('csv').onclick=exportCSV;$('json').onclick=exportJSON;
   if(!configured){msg('authMsg','Configure SUPABASE_URL e SUPABASE_ANON_KEY no início do código para ativar a conexão.');setAuthUI();return}
   db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
   const {data:{session}}=await db.auth.getSession();user=session?.user||null;await loadProfile();await refresh();
@@ -225,31 +484,117 @@ const STORAGE_BUCKET = "geoalimentacao-midias";
  async function login(){if(!db)return;msg('authMsg','Entrando…');const {error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});msg('authMsg',error?error.message:'Login realizado.')}
  async function signup(){if(!db)return;msg('authMsg','Criando conta…');const {data,error}=await db.auth.signUp({email:$('email').value,password:$('password').value});msg('authMsg',error?error.message:(data.session?'Conta criada e conectada.':'Conta criada. Verifique seu e-mail para confirmar o cadastro.'))}
  async function logout(){if(db)await db.auth.signOut()}
+ function showWizardStep(){
+  document.querySelectorAll('.form-stage').forEach((el,i)=>el.classList.toggle('active',i===currentWizardStep));
+  document.querySelectorAll('[data-step-indicator]').forEach((el,i)=>{el.classList.toggle('active',i===currentWizardStep);el.classList.toggle('done',i<currentWizardStep)});
+  $('wizardBack').disabled=currentWizardStep===0;
+  $('wizardNext').classList.toggle('hidden',currentWizardStep===3);
+  $('send').classList.toggle('hidden',currentWizardStep!==3);
+  $('wizardStepText').textContent=`Etapa ${currentWizardStep+1} de 4`;
+ }
+ function validateWizardStage(){
+  if(currentWizardStep===0){
+   if(!$('name').value.trim()||!$('category').value){alert('Informe o nome e a categoria do estabelecimento.');return false}
+   if(!selected){alert('Clique no mapa para indicar a localização do estabelecimento.');return false}
+  }
+  if(currentWizardStep===3&&!$('confirmAccuracy').checked){alert('Confirme a conferência das informações.');return false}
+  return true;
+ }
+ function buildReview(){
+  const rows=[
+   ['Estabelecimento',$('name').value.trim()],['Categoria',$('category').value],['Tipo de alimentação',$('food').value.trim()||'Não informado'],
+   ['Localização',selected?`${selected.lat}, ${selected.lng}`:'Não selecionada'],['Faixa de preço',$('price').value],
+   ['Horário',$('hours').value.trim()||'Não informado'],['Acessibilidade',$('access').value],['Opções alimentares',$('foodOptions').value.trim()||'Não informado'],
+   ['Avaliação',$('rating').value?`${$('rating').value}/5`:'Não avaliado'],['Arquivos',[...$('media').files].slice(0,5).map(f=>f.name).join(', ')||'Nenhum'],
+   ['Descrição',$('desc').value.trim()||'Não informada']
+  ];
+  $('reviewSummary').innerHTML=rows.map(([k,v])=>`<div class="review-row"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('');
+ }
+ function setSubmitResult(kind,html){$('submitResult').className=`submit-result ${kind}`;$('submitResult').innerHTML=html}
+ function beginPendingEdit(id){
+  const p=records.find(x=>String(x.id)===String(id));
+  if(!p||p.status!=='pending'||!user||p.user_id!==user.id){alert('Somente suas contribuições pendentes podem ser editadas.');return}
+  editingContributionId=p.id;
+  $('name').value=p.name||'';$('category').value=p.category||'';$('food').value=p.food_type||'';
+  $('price').value=p.price_range||'Não informado';$('hours').value=p.hours||'';$('access').value=p.accessibility||'Não informado';
+  $('rating').value=p.rating??'';$('desc').value=p.description||'';$('foodOptions').value=p.food_options||'';
+  selected={lat:Number(p.lat),lng:Number(p.lng)};$('coords').textContent=`Localização selecionada: ${selected.lat}, ${selected.lng}`;
+  $('confirmAccuracy').checked=false;$('media').value='';$('preview').innerHTML='';
+  currentWizardStep=0;showWizardStep();$('contributionList').scrollIntoView({behavior:'smooth'});
+ }
  async function submitContribution(e){
-  e.preventDefault();if(!user){alert('Entre na plataforma para enviar contribuições.');return}if(!selected){alert('Clique no mapa para escolher a localização.');return}
-  const payload={user_id:user.id,name:$('name').value.trim(),category:$('category').value,price_range:$('price').value,food_type:$('food').value.trim(),rating:$('rating').value?Number($('rating').value):null,accessibility:$('access').value,hours:$('hours').value.trim(),description:$('desc').value.trim(),lat:selected.lat,lng:selected.lng,status:'pending'};
-  $('send').disabled=true;
-  const {data,error}=await db.from('contributions').insert(payload).select().single();
-  if(error){alert('Não foi possível salvar: '+error.message);$('send').disabled=false;return}
-  const files=[...$('media').files].slice(0,5);let mediaIssues=[];
+ e.preventDefault();
+ if(!user){alert('Entre na plataforma para enviar contribuições.');return}
+ if(!selected){alert('Selecione a localização no mapa.');return}
+ if(!$('confirmAccuracy').checked){alert('Confirme a conferência das informações.');return}
+ const files=[...$('media').files].slice(0,5);
+ if(files.some(f=>f.size>20*1024*1024)){setSubmitResult('warning','Um ou mais arquivos excedem 20 MB. Remova-os ou selecione versões menores.');return}
+ const payload={user_id:user.id,name:$('name').value.trim(),category:$('category').value,price_range:$('price').value,food_type:[$('food').value.trim(),$('foodOptions').value.trim()?`Opções: ${$('foodOptions').value.trim()}`:''].filter(Boolean).join(' | '),rating:$('rating').value?Number($('rating').value):null,accessibility:$('access').value,hours:$('hours').value.trim(),description:$('desc').value.trim(),lat:selected.lat,lng:selected.lng,status:'pending'};
+ const duplicate=records.find(r=>String(r.id)!==String(editingContributionId||'')&&String(r.name||'').trim().toLocaleLowerCase('pt-BR')===payload.name.toLocaleLowerCase('pt-BR')&&Number.isFinite(Number(r.lat))&&Math.abs(Number(r.lat)-payload.lat)<0.00012&&Math.abs(Number(r.lng)-payload.lng)<0.00012&&r.status!=='rejected');
+ if(duplicate&&!confirm(`Já existe uma contribuição chamada "${duplicate.name}" próxima desta localização (${duplicate.status==='approved'?'aprovada':'pendente'}). Deseja enviar mesmo assim?`))return;
+ $('send').disabled=true;setSubmitResult('','Salvando contribuição…');
+ try{
+  let data,error;
+  if(editingContributionId){
+   const result=await db.from('contributions').update({name:payload.name,category:payload.category,price_range:payload.price_range,food_type:payload.food_type,rating:payload.rating,accessibility:payload.accessibility,hours:payload.hours,description:payload.description,lat:payload.lat,lng:payload.lng}).eq('id',editingContributionId).eq('user_id',user.id).eq('status','pending').select().maybeSingle();
+   data=result.data;error=result.error;if(error)throw error;if(!data)throw new Error('Não foi possível editar: verifique se o registro continua pendente e se a política RLS permite ao autor atualizá-lo.');
+  }else{
+   const result=await db.from('contributions').insert(payload).select().single();data=result.data;error=result.error;if(error)throw error;
+  }
+  const mediaFailures=[];
   for(const file of files){
-   if(file.size>20*1024*1024){mediaIssues.push(`${file.name}: arquivo acima de 20 MB`);continue}
    const clean=file.name.replace(/[^a-zA-Z0-9._-]/g,'_'),path=`${user.id}/${data.id}/${Date.now()}_${clean}`;
    const up=await db.storage.from(STORAGE_BUCKET).upload(path,file,{upsert:false,contentType:file.type});
-   if(up.error){console.error('Falha no upload:',up.error);mediaIssues.push(`${file.name}: ${up.error.message}`);continue}
-   const {error:metaError}=await db.from('contribution_media').insert({contribution_id:data.id,storage_path:path,media_type:file.type.startsWith('video/')?'video':'image',original_name:file.name});
-   if(metaError){console.error('Falha ao registrar metadados da mídia:',metaError);mediaIssues.push(`${file.name}: arquivo enviado, mas metadados não foram salvos (${metaError.message})`)}
+   if(up.error){mediaFailures.push({name:file.name,reason:up.error.message});continue}
+   const meta=await db.from('contribution_media').insert({contribution_id:data.id,storage_path:path,media_type:file.type.startsWith('video/')?'video':'image',original_name:file.name});
+   if(meta.error){await db.storage.from(STORAGE_BUCKET).remove([path]);mediaFailures.push({name:file.name,reason:meta.error.message})}
   }
-  e.target.reset();$('preview').innerHTML='';selected=null;$('coords').textContent='Nenhum ponto selecionado. Clique no mapa.';$('send').disabled=false;
+  setSubmitResult(mediaFailures.length?'warning':'success',`<b>${editingContributionId?'Contribuição atualizada':'Contribuição enviada com sucesso'}.</b><br>Número de identificação: <code>${esc(data.id)}</code><br>Situação: <b>Aguardando moderação.</b>${data.created_at?`<br>Data de registro: ${esc(new Date(data.created_at).toLocaleString('pt-BR'))}`:''}${mediaFailures.length?`<br><br><b>Arquivos não enviados:</b><ul>${mediaFailures.map(f=>`<li>${esc(f.name)} — ${esc(f.reason)}</li>`).join('')}</ul>`:'<br>Todos os anexos foram registrados.'}`);
   await refresh();
-  if(mediaIssues.length)alert('A contribuição foi salva, mas houve problema com um ou mais anexos:\n\n'+mediaIssues.join('\n')+'\n\nVerifique as permissões de Storage e da tabela contribution_media no Supabase.');
-  else alert('Contribuição enviada com sucesso. Os anexos foram registrados. Ela ficará pendente até a aprovação do moderador.');
- }
- function renderModeration(){
+  if(!mediaFailures.length){$('form').reset();$('preview').innerHTML='';$('mediaIssues').textContent='';selected=null;editingContributionId=null;$('coords').textContent='Nenhum ponto selecionado. Clique no mapa.';$('confirmAccuracy').checked=false;currentWizardStep=0;showWizardStep()}
+ }catch(err){console.error(err);setSubmitResult('warning',`Não foi possível concluir o envio: ${esc(err.message||String(err))}`)}
+ finally{$('send').disabled=false}
+}
+function renderModeration(){
  const counts={pending:0,approved:0,rejected:0};records.forEach(r=>counts[r.status]=(counts[r.status]||0)+1);
  $('total').textContent=records.length;$('pend').textContent=counts.pending;$('ok').textContent=counts.approved;$('no').textContent=counts.rejected;
- if(!isModerator()){$('rows').innerHTML='<tr><td colspan="4">Acesso restrito a moderadores.</td></tr>';return}
- $('rows').innerHTML=records.map(p=>`<tr><td><b>${esc(p.name)}</b><br><small>${new Date(p.created_at).toLocaleString('pt-BR')}</small>${detailsMarkup(p)}${mediaMarkup(p.media)}</td><td>${esc(p.lat)}, ${esc(p.lng)}</td><td><span class="status ${esc(p.status)}">${p.status==='approved'?'Aprovado':p.status==='rejected'?'Rejeitado':'Pendente'}</span></td><td><div class="actions"><button data-id="${p.id}" data-action="edit">Editar</button><button class="danger" data-id="${p.id}" data-action="delete">Excluir</button>${p.status==='pending'?`<button class="primary" data-id="${p.id}" data-status="approved">Aprovar</button><button class="danger" data-id="${p.id}" data-status="rejected">Rejeitar</button>`:''}</div></td></tr>`).join('')||'<tr><td colspan="4">Nenhuma contribuição.</td></tr>';
+ const list=$('moderationList');if(!isModerator()){list.innerHTML='<p class="sub">Acesso restrito a moderadores e administradores.</p>';return}
+ const term=($('moderFilter')?.value||'').trim().toLocaleLowerCase('pt-BR'),status=$('moderStatus')?.value||'all';
+ const filtered=records.filter(p=>{
+  const contributor=profileNames[p.user_id]||p.user_id||'';
+  const matches=![p.name,contributor,p.user_id].every(v=>!String(v||'').toLocaleLowerCase('pt-BR').includes(term));
+  return matches&&(status==='all'||p.status===status);
+ });
+ list.innerHTML=filtered.map(p=>{
+  const contributor=profileNames[p.user_id]||'Nome não cadastrado no perfil';
+  const statusLabel=p.status==='approved'?'Aprovado':p.status==='rejected'?'Rejeitado':'Pendente';
+  const history=moderationHistory.filter(h=>String(h.contribution_id)===String(p.id));
+  return `<article class="moderation-card">
+   <div class="moderation-head"><div><h3>${esc(p.name||'Estabelecimento sem nome')}</h3><small>ID: ${esc(p.id)}</small></div><span class="status ${esc(p.status)}">${statusLabel}</span></div>
+   <div class="moderation-meta">
+    <div><b>Contribuidor</b>${esc(contributor)}<br><small>UUID: ${esc(p.user_id||'Não informado')}</small></div>
+    <div><b>Data de envio</b>${p.created_at?esc(new Date(p.created_at).toLocaleString('pt-BR')):'Não informada'}</div>
+    <div><b>Localização geográfica</b>Latitude: ${esc(p.lat??'—')}<br>Longitude: ${esc(p.lng??'—')}<br><a href="https://www.google.com/maps?q=${encodeURIComponent(`${p.lat},${p.lng}`)}" target="_blank" rel="noopener">Abrir coordenadas no mapa</a></div>
+   </div>
+   <div class="moderation-section"><h4>Informações preenchidas</h4><div class="moderation-fields">
+    <p><b>Categoria:</b> ${esc(p.category||'Não informada')}</p><p><b>Faixa de preço:</b> ${esc(p.price_range||'Não informada')}</p>
+    <p><b>Tipo/opções de alimentação:</b> ${esc(p.food_type||'Não informado')}</p><p><b>Avaliação:</b> ${p.rating?esc(p.rating)+'/5':'Não avaliado'}</p>
+    <p><b>Acessibilidade:</b> ${esc(p.accessibility||'Não informada')}</p><p><b>Horário:</b> ${esc(p.hours||'Não informado')}</p>
+    <p><b>Descrição/observações:</b> ${esc(p.description||'Não informada')}</p>
+   </div></div>
+   <div class="moderation-section"><h4>Fotografias e vídeos (${(p.media||[]).length})</h4>${(p.media||[]).length?mediaMarkup(p.media):'<p class="sub">Nenhum anexo registrado.</p>'}${p.mediaError?'<p class="media-error">Não foi possível carregar os anexos. Verifique as permissões de leitura da tabela contribution_media e do Storage.</p>':''}<p class="sub">Clique nas fotografias para ampliá-las; vídeos podem ser reproduzidos diretamente nesta tela.</p></div>
+   ${p.rejection_reason?`<div class="note"><b>Justificativa registrada:</b> ${esc(p.rejection_reason)}</div>`:''}
+   ${history.length?`<div class="moderation-section"><h4>Decisões anteriores</h4>${history.map(h=>`<p class="sub">${esc(h.new_status==='approved'?'Aprovado':'Rejeitado')} em ${esc(new Date(h.created_at).toLocaleString('pt-BR'))} por ${esc(profileNames[h.moderator_id]||h.moderator_id||'Moderador')}${h.reason?` — ${esc(h.reason)}`:''}</p>`).join('')}</div>`:''}
+   <div class="moderation-actions"><button type="button" data-id="${esc(p.id)}" data-action="edit">Editar dados</button>${p.status==='pending'?`<button type="button" class="primary" data-id="${esc(p.id)}" data-status="approved">Aprovar registro</button><button type="button" class="danger" data-id="${esc(p.id)}" data-status="rejected">Rejeitar registro</button>`:''}</div>
+  </article>`;
+ }).join('')||'<p class="sub">Nenhuma contribuição corresponde aos filtros selecionados.</p>';
+ renderModerationHistory();
+}
+function renderModerationHistory(){
+ const el=$('moderationHistory');if(!el)return;
+ if(!isModerator()){el.innerHTML='<p class="sub">Acesso restrito.</p>';return}
+ if(!moderationHistory.length){el.innerHTML='<p class="sub">Nenhuma decisão registrada ou histórico ainda não configurado. Execute o arquivo SQL de atualização no Supabase.</p>';return}
+ el.innerHTML=moderationHistory.map(h=>`<article class="history-item"><p><b>${h.new_status==='approved'?'Aprovação':'Rejeição'}</b> · ${esc(new Date(h.created_at).toLocaleString('pt-BR'))}</p><p>Estabelecimento: ${esc(records.find(p=>String(p.id)===String(h.contribution_id))?.name||h.contribution_id)}</p><p>Contribuidor: ${esc(profileNames[h.contributor_id]||h.contributor_id||'Não identificado')}</p><p>Responsável: ${esc(profileNames[h.moderator_id]||h.moderator_id||'Moderador')}</p>${h.reason?`<p>Justificativa: ${esc(h.reason)}</p>`:''}</article>`).join('');
 }
 function openEditModal(p){
  if(!isModerator())return;
@@ -287,9 +632,25 @@ async function moderateAction(e){
  const id=btn.dataset.id,action=btn.dataset.action,status=btn.dataset.status;
  if(action==='edit'){const p=records.find(x=>String(x.id)===String(id));if(p)openEditModal(p);return}
  if(action==='delete'){const p=records.find(x=>String(x.id)===String(id));if(!p||!confirm(`Excluir "${p.name}" e todos os anexos? Esta ação não pode ser desfeita.`))return;btn.disabled=true;msg('moderMsg','Excluindo registro e mídias…');try{await deleteContribution(id);msg('moderMsg','Contribuição e anexos excluídos.');await refresh()}catch(err){console.error(err);msg('moderMsg','Falha ao excluir: '+(err.message||String(err)));alert('Falha ao excluir: '+(err.message||String(err)))}finally{btn.disabled=false}return}
- if(!['approved','rejected'].includes(status))return;
- const label=status==='approved'?'aprovar':'rejeitar';if(!confirm(`Deseja realmente ${label} esta contribuição?`))return;
- btn.disabled=true;try{const result=await db.from('contributions').update({status,moderated_by:user.id,moderated_at:new Date().toISOString()}).eq('id',id).eq('status','pending').select('id').maybeSingle();if(result.error)throw result.error;if(!result.data)throw new Error('Nenhum registro atualizado. Verifique RLS e o status atual.');msg('moderMsg','Decisão registrada com sucesso.');await refresh()}catch(err){msg('moderMsg','Falha: '+(err.message||String(err)));alert(err.message||String(err))}finally{btn.disabled=false}
+ if(status==='rejected'){rejectingId=id;$('rejectReason').value='';msg('rejectMsg','');$('rejectDialog').classList.remove('hidden');$('rejectReason').focus();return}
+ if(status==='approved')await saveModerationDecision(id,'approved','');
+}
+async function saveModerationDecision(id,status,reason){
+ if(!user||!isModerator())throw new Error('Acesso não autorizado.');
+ const p=records.find(x=>String(x.id)===String(id));if(!p||p.status!=='pending')throw new Error('Este registro não está mais pendente. Atualize o painel.');
+ if(status==='rejected'&&!String(reason||'').trim())throw new Error('A justificativa é obrigatória para rejeitar.');
+ const update={status,moderated_by:user.id,moderated_at:new Date().toISOString(),rejection_reason:status==='rejected'?String(reason).trim():null};
+ const result=await db.from('contributions').update(update).eq('id',id).eq('status','pending').select('id').maybeSingle();
+ if(result.error)throw result.error;if(!result.data)throw new Error('Nenhum registro atualizado. Verifique as políticas RLS e o status atual.');
+ msg('moderMsg',status==='approved'?'Contribuição aprovada.':'Contribuição rejeitada com justificativa.');
+ await refresh();
+}
+async function confirmRejection(){
+ const reason=$('rejectReason').value.trim();if(!reason){msg('rejectMsg','A justificativa é obrigatória.');$('rejectReason').focus();return}
+ const btn=$('confirmReject');btn.disabled=true;msg('rejectMsg','Registrando decisão…');
+ try{await saveModerationDecision(rejectingId,'rejected',reason);$('rejectDialog').classList.add('hidden');rejectingId=null}
+ catch(err){console.error(err);msg('rejectMsg',err.message||String(err))}
+ finally{btn.disabled=false}
 }
 function chart(id,type,labels,data){if(charts[id])charts[id].destroy();charts[id]=new Chart($(id),{type,data:{labels,datasets:[{data,backgroundColor:['#155b45','#e69b36','#5d8db8','#9b83b8','#d47765','#82a69a','#b9c66b']}]},options:{responsive:true,maintainAspectRatio:false}})}
  function analytics(){
